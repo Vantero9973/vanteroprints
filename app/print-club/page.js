@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import PrintImage from "@/components/PrintImage";
 import {
   getSubscriptionProduct,
   getMembershipOptions,
@@ -134,24 +135,12 @@ export default async function PrintClubPage() {
       <section className="max-w-site mx-auto px-6 lg:px-16 py-14 lg:py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-12 lg:gap-20 items-start">
           <div className="flex flex-col gap-4 xl:col-span-2 md:sticky md:top-40">
-            <div className="aspect-[5/7] relative bg-sheet">
-              {images[0] ? (
-                <Image
-                  src={images[0].url}
-                  alt={images[0].altText || "A print club print"}
-                  fill
-                  sizes="(min-width: 768px) 40vw, 100vw"
-                  className="object-cover"
-                  priority
-                />
-              ) : (
-                <div className="w-full h-full flex items-center justify-center">
-                  <span className="font-display text-7xl text-text-muted opacity-30">
-                    版
-                  </span>
-                </div>
-              )}
-            </div>
+            <PrintImage
+              image={images[0]}
+              alt="A print club print"
+              sizes="(min-width: 768px) 40vw, 100vw"
+              priority
+            />
             {images.length > 1 && (
               <div className="flex gap-2">
                 {images.slice(1, 6).map((img, i) => (

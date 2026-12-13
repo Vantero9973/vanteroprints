@@ -28,9 +28,11 @@ export default function CartDrawer() {
       />
 
       {/* Drawer */}
-      <div role="dialog"
+      <div
+        role="dialog"
         aria-label="Cart"
-        className="fixed top-0 right-0 h-full w-full max-w-md bg-paper bg-grain border-l border-rule z-50 flex flex-col pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
+        className="fixed top-0 right-0 h-full w-full max-w-md bg-paper bg-grain border-l border-rule z-50 flex flex-col pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
+      >
         {/* Header */}
         <div className="flex items-center justify-between px-6 h-[78px] border-b border-rule">
           <span className="font-display text-2xl flex items-baseline gap-2">
@@ -61,13 +63,13 @@ export default function CartDrawer() {
 
                 return (
                   <div key={line.id} className="flex gap-4">
-                    <div className="w-20 aspect-[5/7] relative bg-sheet overflow-hidden flex-shrink-0">
+                    <div className="w-20 aspect-[5/7] relative overflow-hidden flex-shrink-0">
                       {image && (
                         <Image
                           src={image.url}
                           alt={image.altText || product.title}
                           fill
-                          className="object-cover"
+                          className="object-contain object-top"
                         />
                       )}
                     </div>
@@ -152,10 +154,7 @@ export default function CartDrawer() {
                 {total && formatPrice(total.amount, total.currencyCode)}
               </span>
             </div>
-            <a
-              href={checkoutUrl}
-              className="btn-ink w-full"
-            >
+            <a href={checkoutUrl} className="btn-ink w-full">
               Checkout
             </a>
           </div>
