@@ -61,6 +61,10 @@ function faqs(accountUrl) {
       a: `You pay for your first print when you join. After that, every monthly member is billed on the 1st. Each payment covers one print, and prints go out together on ${SHIPS_BY}: everything paid for before the 1st ships that day. So if you join on the 31st, you'll be charged again the next day. That second payment is for the following month's print, not a double charge.`,
     },
     {
+      q: "Can I buy club prints in the shop?",
+      a: "No. Each club print is made only for members and is never sold in the shop, so the only way to get one is to be a member that month.",
+    },
+    {
       q: "Where do you ship?",
       a: "Everywhere. Shipping is included in the price, whether you live down the street or across the world.",
     },
@@ -176,8 +180,10 @@ export default async function PrintClubPage() {
               </h1>
               <p className="text-lg text-text-secondary leading-relaxed max-w-xl">
                 Each month I carve a new print and pull it by hand on washi,
-                then mail one to every member. $20 a month, shipping included
-                wherever you live. Skip, pause or cancel whenever you like.
+                then mail one to every member. Club prints are made only for
+                members and never sold in the shop. $20 a month, shipping
+                included wherever you live. Skip, pause or cancel whenever you
+                like.
               </p>
             </div>
 
