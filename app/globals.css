@@ -20,8 +20,7 @@
   --indigo-deep: #1b2b45;
   --on-indigo: #f3f1ea;
   --seal: #b8392b;
-  --grain-color: 0.14 0.13 0.11;
-  --grain-alpha: 0.28;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .26 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 
 @media (prefers-color-scheme: dark) {
@@ -36,8 +35,7 @@
     --indigo-deep: #e6e1d4;
     --on-indigo: #18202e;
     --seal: #c8463a;
-    --grain-color: 0.9 0.88 0.83;
-    --grain-alpha: 0.18;
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .22 -.08'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
   }
 }
 
@@ -71,29 +69,19 @@ html {
   }
 }
 
-body {
+/*
+  Washi grain is drawn as part of the background (not as an overlay on top),
+  so prints show true colour and phone browsers tint their top bar correctly.
+*/
+body,
+.bg-grain {
   background-color: var(--paper);
+  background-image: var(--grain);
+}
+
+body {
   color: var(--ink);
   font-family: var(--font-body);
-}
-
-/* Washi: a fine, even grain. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 60;
-  opacity: var(--grain-alpha);
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.2 -.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-  mix-blend-mode: multiply;
-}
-
-@media (prefers-color-scheme: dark) {
-  body::before {
-    mix-blend-mode: screen;
-  }
 }
 
 ::selection {
