@@ -79,10 +79,22 @@ export default function CartDrawer() {
                           {variant.title}
                         </span>
                       )}
+                      {line.sellingPlanAllocation && (
+                        <span className="text-sm text-text-muted">
+                          {line.sellingPlanAllocation.sellingPlan.name}
+                        </span>
+                      )}
+                      {line.attributes
+                        ?.filter((a) => a.key === "Gift recipient")
+                        .map((a) => (
+                          <span key={a.key} className="text-sm text-text-muted">
+                            Gift for {a.value}
+                          </span>
+                        ))}
                       <span className="text-base text-accent mt-1">
                         {formatPrice(
                           variant.price.amount,
-                          variant.price.currencyCode
+                          variant.price.currencyCode,
                         )}
                       </span>
 

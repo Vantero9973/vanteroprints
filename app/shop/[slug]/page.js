@@ -1,6 +1,12 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import Image from "next/image";
-import { getProduct, getAllProducts, formatPrice } from "@/lib/shopify";
+import {
+  getProduct,
+  getAllProducts,
+  formatPrice,
+  PRINT_CLUB_HANDLE,
+  PRINT_CLUB_GIFT_HANDLE,
+} from "@/lib/shopify";
 import AddToCartSection from "@/components/AddToCartSelection";
 
 export async function generateStaticParams() {
@@ -24,6 +30,9 @@ export async function generateMetadata({ params }) {
 
 export default async function ProductPage({ params }) {
   const { slug } = await params;
+  if (slug === PRINT_CLUB_HANDLE || slug === PRINT_CLUB_GIFT_HANDLE) {
+    redirect("/print-club");
+  }
   let product = null;
   try {
     product = await getProduct(slug);
