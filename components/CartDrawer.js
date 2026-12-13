@@ -30,7 +30,7 @@ export default function CartDrawer() {
       {/* Drawer */}
       <div role="dialog"
         aria-label="Cart"
-        className="fixed top-0 right-0 h-full w-full max-w-md bg-paper border-l border-rule z-50 flex flex-col pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
+        className="fixed top-0 right-0 h-full w-full max-w-md bg-paper bg-grain border-l border-rule z-50 flex flex-col pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
         {/* Header */}
         <div className="flex items-center justify-between px-6 h-[78px] border-b border-rule">
           <span className="font-display text-2xl flex items-baseline gap-2">

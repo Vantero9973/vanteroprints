@@ -21,7 +21,7 @@ export default function Nav() {
       : pathname === href;
 
   return (
-    <nav className="fixed bg-paper top-0 left-0 right-0 z-50 pt-[env(safe-area-inset-top)]">
+    <nav className="fixed bg-paper bg-grain top-0 left-0 right-0 z-50 pt-[env(safe-area-inset-top)]">
       <div className="border-b border-rule">
         <div className="max-w-site mx-auto px-6 lg:px-16 h-[78px] flex items-center justify-between">
           <Link
