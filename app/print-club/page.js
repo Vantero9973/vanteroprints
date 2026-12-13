@@ -1,6 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
-import PrintImage, { isLandscape } from "@/components/PrintImage";
 import {
   getSubscriptionProduct,
   getMembershipOptions,
@@ -126,85 +124,41 @@ export default async function PrintClubPage() {
   const upfrontOptions = giftOptions.filter(
     (o) => !o.sellingPlanId && o.deliveries > 1,
   );
-  const images = club?.images?.edges?.map((e) => e.node) || [];
   const accountUrl = getStoreAccountUrl();
-  // Landscape photos go full width on top; portrait ones sit beside the text.
-  const wide = isLandscape(images[0]);
 
   return (
     <div className="pt-[var(--nav-h)]">
       {/* Join */}
       <section className="max-w-site mx-auto px-6 lg:px-16 py-14 lg:py-20">
-        <div
-          className={`grid grid-cols-1 gap-12 lg:gap-20 items-start ${wide ? "" : "md:grid-cols-2 xl:grid-cols-5"}`}
-        >
-          <div
-            className={`flex flex-col gap-4 ${wide ? "" : "xl:col-span-2 md:sticky md:top-40"}`}
-          >
-            <PrintImage
-              image={images[0]}
-              alt="A print club print"
-              sizes={wide ? "100vw" : "(min-width: 768px) 40vw, 100vw"}
-              maxHeight={wide ? "60vh" : "80vh"}
-              priority
-            />
-            {images.length > 1 && (
-              <div className="flex gap-2">
-                {images.slice(1, 6).map((img, i) => (
-                  <div
-                    key={i}
-                    className="w-16 aspect-square relative overflow-hidden bg-sheet"
-                  >
-                    <Image
-                      src={img.url}
-                      alt={img.altText || ""}
-                      fill
-                      sizes="64px"
-                      className="object-cover"
-                    />
-                  </div>
-                ))}
-              </div>
-            )}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-start">
+          <div className="flex flex-col gap-5">
+            <p className="text-text-muted">The vanteroprints print club</p>
+            <h1 className="font-display text-[2.6rem] lg:text-6xl leading-[1.1]">
+              A new woodblock print in your mailbox every month
+            </h1>
+            <p className="text-lg text-text-secondary leading-relaxed max-w-xl">
+              Each month I carve a new print and pull it by hand on washi, then
+              mail one to every member. Club prints are made only for members
+              and never sold in the shop. $20 a month, shipping included
+              wherever you live. Skip, pause or cancel whenever you like.
+            </p>
           </div>
 
-          <div
-            className={
-              wide
-                ? "grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-start"
-                : "flex flex-col gap-10 xl:col-span-3"
-            }
-          >
-            <div className="flex flex-col gap-5">
-              <p className="text-text-muted">The vanteroprints print club</p>
-              <h1 className="font-display text-[2.6rem] lg:text-6xl leading-[1.1]">
-                A new woodblock print in your mailbox every month
-              </h1>
-              <p className="text-lg text-text-secondary leading-relaxed max-w-xl">
-                Each month I carve a new print and pull it by hand on washi,
-                then mail one to every member. Club prints are made only for
-                members and never sold in the shop. $20 a month, shipping
-                included wherever you live. Skip, pause or cancel whenever you
-                like.
+          {options.length + upfrontOptions.length > 0 ? (
+            <MembershipPicker options={[...options, ...upfrontOptions]} />
+          ) : (
+            <div className="py-6 border-y border-rule flex flex-col gap-3">
+              <p className="font-display text-2xl">Opening soon</p>
+              <p className="text-text-secondary leading-relaxed">
+                Memberships aren&apos;t open yet. Follow along on social media
+                or{" "}
+                <Link href="/contact" className="link text-text-primary">
+                  get in touch
+                </Link>{" "}
+                to hear when they are.
               </p>
             </div>
-
-            {options.length + upfrontOptions.length > 0 ? (
-              <MembershipPicker options={[...options, ...upfrontOptions]} />
-            ) : (
-              <div className="py-6 border-y border-rule flex flex-col gap-3">
-                <p className="font-display text-2xl">Opening soon</p>
-                <p className="text-text-secondary leading-relaxed">
-                  Memberships aren&apos;t open yet. Follow along on social media
-                  or{" "}
-                  <Link href="/contact" className="link text-text-primary">
-                    get in touch
-                  </Link>{" "}
-                  to hear when they are.
-                </p>
-              </div>
-            )}
-          </div>
+          )}
         </div>
       </section>
 
