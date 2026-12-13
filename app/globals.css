@@ -8,6 +8,8 @@
 */
 
 :root {
+  /* Header height plus the phone's top safe area (notch / status bar). */
+  --nav-h: calc(79px + env(safe-area-inset-top, 0px));
   --paper: #e9e6dc;
   --sheet: #f3f1ea;
   --ink: #23211e;
