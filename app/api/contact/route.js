@@ -5,7 +5,7 @@
 const TO = "vanteroprints@gmail.com";
 const FROM =
   process.env.CONTACT_FROM_EMAIL || "vanteroprints <onboarding@resend.dev>";
-const TOPICS = ["A print", "A commission", "The print club", "Something else"];
+const TOPICS = ["A print", "The print club", "A commission", "Something else"];
 
 const clean = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 

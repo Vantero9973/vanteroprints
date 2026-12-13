@@ -33,7 +33,7 @@ export default function ContactPage() {
             </h1>
 
             <p className="text-lg text-text-secondary leading-relaxed mb-10 max-w-md">
-              Questions about a print, a commission, the print club, or anything
+              Questions about a print, the print club, a commission, or anything
               else.{" "}
               {formReady
                 ? "Send a message here, or email me directly."
