@@ -30,7 +30,7 @@ async function loadProduct(handle) {
 const steps = [
   {
     title: "Join",
-    body: `Pick monthly, or prepay a few months for a lower price. You're billed on the same date each month as the day you joined.`,
+    body: `Pick monthly, or pay for a few months up front for a lower price per print. Monthly members are billed on the 1st.`,
   },
   {
     title: "I carve & print",
@@ -58,7 +58,7 @@ function faqs(accountUrl) {
   return [
     {
       q: "When will I be charged?",
-      a: `Your first payment is taken when you join, and you're billed on that same date each month after that. Prints go out together on ${SHIPS_BY} of each month, and each payment covers the next batch after it. Join any time before the end of the month, even on the last day, and you'll get the next month's print.`,
+      a: `You pay for your first print when you join. After that, every monthly member is billed on the 1st. Each payment covers one print, and prints go out together on ${SHIPS_BY}: everything paid for before the 1st ships that day. So if you join on the 31st, you'll be charged again the next day. That second payment is for the following month's print, not a double charge.`,
     },
     {
       q: "Where do you ship?",
@@ -69,8 +69,7 @@ function faqs(accountUrl) {
       a: (
         <>
           Yes, whenever you want. There&apos;s no minimum commitment. To make a
-          change, {manage} Changes made before the billing date apply to that
-          month.
+          change, {manage} Changes made before the 1st apply to that month.
         </>
       ),
     },
@@ -84,8 +83,8 @@ function faqs(accountUrl) {
       ),
     },
     {
-      q: "How does prepaying work?",
-      a: "You pay for several months up front at a lower price per print, and receive one print each month as usual. You can cancel before it renews.",
+      q: "Can I pay for a few months up front?",
+      a: "Yes. Choose 3, 6 or 12 months paid up front. You pay once, get one print each month, and it ends on its own, so nothing renews. If you want to keep going afterwards, join monthly any time.",
     },
     {
       q: "Can I give the club as a gift?",
@@ -103,7 +102,7 @@ function faqs(accountUrl) {
           >
             vanteroprints@gmail.com
           </a>{" "}
-          before the billing date.
+          before the 1st.
         </>
       ),
     },
@@ -118,6 +117,10 @@ export default async function PrintClubPage() {
 
   const options = getMembershipOptions(club);
   const giftOptions = getMembershipOptions(gift);
+  // The gift product doubles as "pay up front" for members buying for themselves.
+  const upfrontOptions = giftOptions.filter(
+    (o) => !o.sellingPlanId && o.deliveries > 1,
+  );
   const images = club?.images?.edges?.map((e) => e.node) || [];
   const accountUrl = getStoreAccountUrl();
 
@@ -178,8 +181,8 @@ export default async function PrintClubPage() {
               </p>
             </div>
 
-            {options.length > 0 ? (
-              <MembershipPicker options={options} />
+            {options.length + upfrontOptions.length > 0 ? (
+              <MembershipPicker options={[...options, ...upfrontOptions]} />
             ) : (
               <div className="py-6 border-y border-rule flex flex-col gap-3">
                 <p className="font-display text-2xl">Opening soon</p>
