@@ -43,22 +43,31 @@ export function CartProvider({ children }) {
     initCart();
   }, []);
 
-  const addToCart = useCallback(async (merchandiseId, quantity = 1) => {
-    setLoading(true);
-    try {
-      const updatedCart = await cartApi({
-        action: "add",
-        merchandiseId,
-        quantity,
-      });
-      setCart(updatedCart);
-      setOpen(true);
-    } catch (err) {
-      console.error("Add to cart error:", err);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+  // options: { sellingPlanId, attributes } for subscriptions and gifts.
+  // Returns true on success so callers can show an error otherwise.
+  const addToCart = useCallback(
+    async (merchandiseId, quantity = 1, options = {}) => {
+      setLoading(true);
+      try {
+        const updatedCart = await cartApi({
+          action: "add",
+          merchandiseId,
+          quantity,
+          sellingPlanId: options.sellingPlanId,
+          attributes: options.attributes,
+        });
+        setCart(updatedCart);
+        setOpen(true);
+        return true;
+      } catch (err) {
+        console.error("Add to cart error:", err);
+        return false;
+      } finally {
+        setLoading(false);
+      }
+    },
+    []
+  );
 
   const removeFromCart = useCallback(async (lineId) => {
     setLoading(true);

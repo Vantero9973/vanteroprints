@@ -6,7 +6,10 @@ import { useState } from "react";
 import Banner from "@/components/Banner";
 import socials from "@/public/icon/socials";
 
-const links = [{ href: "/contact", label: "Contact" }];
+const links = [
+  { href: "/print-club", label: "Print Club" },
+  { href: "/contact", label: "Contact" },
+];
 
 export default function Nav() {
   const pathname = usePathname();

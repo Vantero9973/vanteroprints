@@ -8,7 +8,9 @@ export default function AddToCartSection({ variant }) {
   const { addToCart, updateQuantity, lineItems, loading } = useCart();
   const [selectedQty, setSelectedQty] = useState(1);
 
-  const lineItem = lineItems.find((line) => line.merchandise.id === variant.id);
+  const lineItem = lineItems.find(
+    (line) => line.merchandise.id === variant.id && !line.sellingPlanAllocation
+  );
   const quantityInCart = lineItem?.quantity || 0;
 
   return (

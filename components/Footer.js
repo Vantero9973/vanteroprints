@@ -44,13 +44,16 @@ export default function Footer() {
             ))}
           </div>
           <div className="flex gap-6">
-            {["/contact"].map((href) => (
+            {[
+              { href: "/print-club", label: "print club" },
+              { href: "/contact", label: "contact" },
+            ].map(({ href, label }) => (
               <Link
                 key={href}
                 href={href}
                 className="text-xs tracking-widest uppercase text-text-muted hover:text-text-primary transition-colors"
               >
-                {href.replace("/", "")}
+                {label}
               </Link>
             ))}
           </div>
