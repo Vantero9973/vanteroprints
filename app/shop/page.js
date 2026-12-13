@@ -15,7 +15,7 @@ export default async function ShopPage() {
   }
 
   return (
-    <div className="pt-[122px]">
+    <div className="pt-[79px]">
       <div className="max-w-site mx-auto px-6 lg:px-16 py-14 lg:py-20">
         <header className="flex flex-col gap-4 mb-14 max-w-lg">
           <h1 className="font-display text-5xl lg:text-6xl">

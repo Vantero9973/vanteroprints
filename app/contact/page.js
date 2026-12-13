@@ -11,7 +11,7 @@ const socials = [
 
 export default function ContactPage() {
   return (
-    <div className="pt-[122px]">
+    <div className="pt-[79px]">
       <div className="max-w-site mx-auto px-6 lg:px-16 py-20 lg:py-28">
         <div className="max-w-xl">
           <h1 className="font-display text-5xl lg:text-7xl leading-none mb-8">

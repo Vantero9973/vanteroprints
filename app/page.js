@@ -10,7 +10,7 @@ export default async function ShopPage() {
   }
 
   return (
-    <div className="pt-[122px]">
+    <div className="pt-[79px]">
       <div className="max-w-site mx-auto px-6 lg:px-16 py-14 lg:py-20">
         {/* <header className="flex flex-col gap-4 mb-14 max-w-lg">
           <h1 className="font-display text-5xl lg:text-6xl">
@@ -53,7 +53,7 @@ export default async function ShopPage() {
 //   const heroImage = featured?.images?.edges?.[0]?.node;
 
 //   return (
-//     <section className="pt-[122px] flex items-start relative overflow-hidden">
+//     <section className="pt-[79px] flex items-start relative overflow-hidden">
 //       <div className="max-w-site mx-auto px-6 lg:px-16 py-24 grid grid-cols-1 md:grid-cols-[1fr_320px] lg:grid-cols-[1fr_400px] xl:grid-cols-[1fr_420px] gap-12 lg:gap-20 items-center w-full">
 //         {/* Copy */}
 //         <div className="flex flex-col gap-6">
