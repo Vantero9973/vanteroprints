@@ -6,7 +6,8 @@ import { formatPrice } from "@/lib/shopify";
 
 function optionLabel(option) {
   if (option.recurring && option.deliveries === 1) return "Monthly";
-  if (option.deliveries > 1) return `${option.deliveries} months, paid up front`;
+  if (option.deliveries > 1)
+    return `${option.deliveries} months, paid up front`;
   return option.name;
 }
 
@@ -22,12 +23,16 @@ export default function MembershipPicker({ options }) {
   const monthly = options.find((o) => o.deliveries === 1);
   const basePerPrint = monthly ? parseFloat(monthly.charge.amount) : null;
 
-  const inCart = lineItems.some(
-    (line) =>
-      line.sellingPlanAllocation &&
-      options.some(
-        (o) => o.sellingPlanId === line.sellingPlanAllocation.sellingPlan.id
-      )
+  // A membership is in the cart if a line matches one of these options.
+  // Up-front lines with a gift recipient belong to the gift section instead.
+  const inCart = lineItems.some((line) =>
+    options.some((o) =>
+      o.sellingPlanId
+        ? line.sellingPlanAllocation?.sellingPlan.id === o.sellingPlanId
+        : line.merchandise.id === o.variantId &&
+          !line.sellingPlanAllocation &&
+          !line.attributes?.some((a) => a.key === "Gift recipient"),
+    ),
   );
 
   if (available.length === 0) {
@@ -56,7 +61,7 @@ export default function MembershipPicker({ options }) {
             const savings =
               basePerPrint && option.deliveries > 1
                 ? Math.round(
-                    (1 - parseFloat(perPrint.amount) / basePerPrint) * 100
+                    (1 - parseFloat(perPrint.amount) / basePerPrint) * 100,
                   )
                 : 0;
             const checked = option.key === selectedKey;
@@ -84,14 +89,17 @@ export default function MembershipPicker({ options }) {
                     </span>
                     <span className="text-sm text-text-muted">
                       {option.deliveries > 1
-                        ? `${formatPrice(option.charge.amount, option.charge.currencyCode)} for ${option.deliveries} prints${savings > 0 ? `, ${savings}% less per print` : ""}`
-                        : "Cancel any time"}
+                        ? `${formatPrice(option.charge.amount, option.charge.currencyCode)} once for ${option.deliveries} prints${savings > 0 ? `, ${savings}% less per print` : ""}. Doesn't renew.`
+                        : "Billed on the 1st. Cancel any time"}
                     </span>
                   </span>
                 </span>
                 <span className="font-display text-xl text-text-primary whitespace-nowrap tabular-nums">
                   {formatPrice(perPrint.amount, perPrint.currencyCode)}
-                  <span className="text-sm text-text-muted font-body"> a print</span>
+                  <span className="text-sm text-text-muted font-body">
+                    {" "}
+                    a print
+                  </span>
                 </span>
               </label>
             );
