@@ -1,3 +1,8 @@
+import "@fontsource/shippori-mincho/latin-400.css";
+import "@fontsource/shippori-mincho/latin-600.css";
+import "@fontsource/shippori-mincho/japanese-600.css";
+import "@fontsource/zen-kaku-gothic-new/latin-400.css";
+import "@fontsource/zen-kaku-gothic-new/latin-500.css";
 import "./globals.css";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
@@ -18,7 +23,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className="text-text-primary font-body font-light min-h-screen container mx-auto">
+      <body className="text-text-primary font-body min-h-screen">
         <CartProvider>
           <Navigation />
           <CartDrawer />

@@ -1,6 +1,5 @@
-import Link from "next/link";
-import Image from "next/image";
-import { getAllProducts, formatPrice } from "@/lib/shopify";
+import { getAllProducts } from "@/lib/shopify";
+import ProductCard from "@/components/ProductCard";
 
 export default async function ShopPage() {
   let products = [];
@@ -12,15 +11,12 @@ export default async function ShopPage() {
 
   return (
     <div className="pt-[122px]">
-      <div className="max-w-site mx-auto px-6 lg:px-16 py-16">
-        {/* <header className="flex flex-col gap-4 mb-16 max-w-lg">
-          <span className="text-xs font-medium tracking-widest uppercase text-accent">
-            Shop
-          </span>
-          <h1 className="font-display text-5xl lg:text-6xl font-normal tracking-tight">
+      <div className="max-w-site mx-auto px-6 lg:px-16 py-14 lg:py-20">
+        {/* <header className="flex flex-col gap-4 mb-14 max-w-lg">
+          <h1 className="font-display text-5xl lg:text-6xl">
             Prints
           </h1>
-          <p className="text-base text-text-secondary leading-loose">
+          <p className="text-base text-text-secondary leading-relaxed">
             Each original is hand-carved and hand-pulled on Nishinouchi washi.
             No two prints are identical.
           </p>
@@ -29,50 +25,10 @@ export default async function ShopPage() {
         {products.length === 0 ? (
           <p className="text-text-muted text-sm py-16">Prints coming soon.</p>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10">
-            {products.map((product) => {
-              const image = product.images?.edges?.[0]?.node;
-              const prices = product.variants?.edges
-                ?.map((e) => parseFloat(e.node.price.amount))
-                .sort((a, b) => a - b);
-              const currency =
-                product.variants?.edges?.[0]?.node.price.currencyCode;
-
-              return (
-                <Link
-                  key={product.id}
-                  href={`/shop/${product.handle}`}
-                  className="group rounded-sm overflow-hidden transition-colors"
-                >
-                  <div className="aspect-[5/7] relative rounded-sm">
-                    {image ? (
-                      <Image
-                        src={image.url}
-                        alt={image.altText || product.title}
-                        fill
-                        className="object-cover group-hover:scale-[1.02] transition-transform duration-500 rounded-sm"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center">
-                        <span className="font-display text-5xl text-text-muted opacity-10">
-                          版
-                        </span>
-                      </div>
-                    )}
-                  </div>
-                  <div className="flex justify-between items-baseline py-5 dark:bg-black bg-white border-t border-white/5">
-                    <span className="font-display text-base text-text-primary">
-                      {product.title}
-                    </span>
-                    {prices?.[0] && currency && (
-                      <span className="text-sm text-accent">
-                        {formatPrice(prices[0], currency)}
-                      </span>
-                    )}
-                  </div>
-                </Link>
-              );
-            })}
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-10 gap-y-14">
+            {products.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
           </div>
         )}
       </div>

@@ -4,10 +4,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import Banner from "@/components/Banner";
+import Seal from "@/components/Seal";
 import socials from "@/public/icon/socials";
 
 const links = [
-  { href: "/print-club", label: "Print Club" },
+  { href: "/", label: "Prints" },
+  { href: "/print-club", label: "Print club" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -15,44 +17,41 @@ export default function Nav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
+  const isActive = (href) =>
+    href === "/" ? pathname === "/" || pathname.startsWith("/shop") : pathname === href;
+
   return (
-    <nav className="fixed dark:bg-black bg-white top-0 left-0 right-0 z-50">
+    <nav className="fixed bg-paper top-0 left-0 right-0 z-50">
       <Banner />
-      <div className="py-5 transition-all duration-300 border-b dark:border-white/10 border-black/20">
-        <div className="container mx-auto px-6 lg:px-16 h-full flex items-center justify-between">
-          <Link href="/" className="flex items-baseline gap-2">
-            <span className="font-display text-4xl text-text-primary tracking-wider">
+      <div className="border-b border-rule">
+        <div className="max-w-site mx-auto px-6 lg:px-16 h-[78px] flex items-center justify-between">
+          <Link href="/" className="flex items-center gap-3" aria-label="vanteroprints, home">
+            <Seal size={30} />
+            <span className="font-display text-2xl lg:text-[1.7rem] text-text-primary">
               vanteroprints
             </span>
           </Link>
 
-          {/* Desktop links + socials */}
           <div className="hidden md:flex items-center gap-10">
-            <ul className="flex gap-10 list-none">
+            <ul className="flex gap-8 list-none">
               {links.map((l) => (
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    className={`text-sm tracking-widest uppercase transition-colors relative group ${
-                      pathname === l.href
-                        ? "text-text-primary"
-                        : "text-text-secondary hover:text-text-primary"
+                    aria-current={isActive(l.href) ? "page" : undefined}
+                    className={`text-[0.95rem] underline underline-offset-[6px] transition-colors ${
+                      isActive(l.href)
+                        ? "text-text-primary decoration-current"
+                        : "text-text-secondary decoration-transparent hover:text-text-primary hover:decoration-rule"
                     }`}
                   >
                     {l.label}
-                    <span
-                      className={`absolute -bottom-1 left-0 h-px bg-accent transition-all duration-200 ${
-                        pathname === l.href
-                          ? "w-full"
-                          : "w-0 group-hover:w-full"
-                      }`}
-                    />
                   </Link>
                 </li>
               ))}
             </ul>
 
-            <div className="flex items-center gap-4 border-l border-white/10 pl-10">
+            <div className="flex items-center gap-4 border-l border-rule pl-8">
               {socials.map((s) => (
                 <a
                   key={s.label}
@@ -68,44 +67,45 @@ export default function Nav() {
             </div>
           </div>
 
-          {/* Mobile burger */}
           <button
             className="md:hidden flex flex-col gap-2 p-1 cursor-pointer"
             onClick={() => setOpen(!open)}
             aria-label="Toggle menu"
+            aria-expanded={open}
           >
             <span
-              className={`block w-6 h-px dark:bg-[#ededed] bg-black transition-all duration-200 ${
+              className={`block w-6 h-px bg-text-primary transition-transform duration-200 ${
                 open ? "rotate-45 translate-y-[9px]" : ""
               }`}
             />
             <span
-              className={`block w-6 h-px dark:bg-[#ededed] bg-black transition-opacity duration-200 ${
+              className={`block w-6 h-px bg-text-primary transition-opacity duration-200 ${
                 open ? "opacity-0" : ""
               }`}
             />
             <span
-              className={`block w-6 h-px dark:bg-[#ededed] bg-black transition-all duration-200 ${
+              className={`block w-6 h-px bg-text-primary transition-transform duration-200 ${
                 open ? "-rotate-45 -translate-y-[9px]" : ""
               }`}
             />
           </button>
         </div>
 
-        {/* Mobile menu */}
         {open && (
-          <div className="md:hidden px-6 py-6 flex flex-col gap-5">
+          <div className="md:hidden px-6 pb-6 flex flex-col gap-4 border-t border-rule pt-5">
             {links.map((l) => (
               <Link
                 key={l.href}
                 href={l.href}
-                className="font-display text-xl text-text-secondary"
+                className={`font-display text-2xl ${
+                  isActive(l.href) ? "text-text-primary" : "text-text-secondary"
+                }`}
                 onClick={() => setOpen(false)}
               >
                 {l.label}
               </Link>
             ))}
-            <div className="flex gap-5 pt-2 border-t border-white/5">
+            <div className="flex gap-5 pt-4 border-t border-rule">
               {socials.map((s) => (
                 <a
                   key={s.label}

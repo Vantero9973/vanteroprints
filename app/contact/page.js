@@ -11,51 +11,41 @@ const socials = [
 
 export default function ContactPage() {
   return (
-    <div className="pt-[122px] min-h-screen flex items-center">
-      <div className="max-w-site mx-auto px-6 lg:px-16 py-24 w-full">
+    <div className="pt-[122px]">
+      <div className="max-w-site mx-auto px-6 lg:px-16 py-20 lg:py-28">
         <div className="max-w-xl">
-          <span className="text-xs font-medium tracking-widest uppercase text-accent block mb-6">
-            Contact
-          </span>
-
-          <h1 className="font-display text-5xl lg:text-7xl font-normal tracking-tight leading-none mb-8">
+          <h1 className="font-display text-5xl lg:text-7xl leading-none mb-8">
             Get in touch
           </h1>
 
-          <p className="text-base text-text-secondary leading-loose mb-12 max-w-sm">
-            Questions about a print, custom commissions, or anything else -
-            reach out directly.
+          <p className="text-lg text-text-secondary leading-relaxed mb-10 max-w-md">
+            Questions about a print, custom commissions, or anything else: email
+            me directly.
           </p>
 
           <a
             href="mailto:vanteroprints@gmail.com"
-            className="group inline-flex items-center gap-3 text-text-primary hover:text-accent transition-colors"
+            className="link font-display text-2xl lg:text-3xl text-text-primary"
           >
-            <span className="font-display text-xl lg:text-2xl tracking-wide">
-              vanteroprints@gmail.com
-            </span>
-            <span className="text-text-muted group-hover:text-accent transition-colors text-lg">
-              →
-            </span>
+            vanteroprints@gmail.com
           </a>
 
-          <div className="mt-16 pt-16 border-t border-white/5">
-            <p className="text-xs tracking-widest uppercase text-text-muted mb-6">
-              Follow the work
-            </p>
-            <div className="flex gap-8">
+          <div className="mt-16 pt-10 border-t border-rule">
+            <h2 className="text-text-muted mb-4">Follow along as I carve</h2>
+            <ul className="flex gap-8 list-none">
               {socials.map((s) => (
-                <a
-                  key={s.label}
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm text-text-secondary hover:text-text-primary transition-colors tracking-wide"
-                >
-                  {s.label}
-                </a>
+                <li key={s.label}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link text-text-primary"
+                  >
+                    {s.label}
+                  </a>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </div>
       </div>
