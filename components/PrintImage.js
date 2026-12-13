@@ -5,13 +5,6 @@ import Image from "next/image";
 // "natural": full width at the photo's own aspect ratio (product and club pages).
 // "tile":    fits inside a 5:7 tile so grids line up; any spare space is the
 //            page background, so there is no visible box around the photo.
-// Wider than tall (with a little leeway), e.g. a landscape mockup.
-export function isLandscape(image) {
-  return Boolean(
-    image?.width && image?.height && image.width > image.height * 1.05,
-  );
-}
-
 export default function PrintImage({
   image,
   alt,
