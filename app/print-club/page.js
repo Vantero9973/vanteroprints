@@ -10,9 +10,8 @@ import {
 import MembershipPicker from "@/components/MembershipPicker";
 import GiftMembership from "@/components/GiftMembership";
 
-// TODO: set these to match the billing date in your subscriptions app.
-const BILLING_DAY = "1st";
-const SHIPS_BY = "the 15th";
+// The day of the month the monthly batch of prints goes out.
+const SHIPS_BY = "the 1st";
 
 export const metadata = {
   title: "Print Club",
@@ -31,7 +30,7 @@ async function loadProduct(handle) {
 const steps = [
   {
     title: "Join",
-    body: `Pick monthly, or prepay a few months for a lower price. Every member is billed on the ${BILLING_DAY} of the month.`,
+    body: `Pick monthly, or prepay a few months for a lower price. You're billed on the same date each month as the day you joined.`,
   },
   {
     title: "I carve & print",
@@ -39,7 +38,7 @@ const steps = [
   },
   {
     title: "It arrives",
-    body: `Prints are packed flat and shipped by ${SHIPS_BY}, anywhere in the world. Shipping is always included.`,
+    body: `Every month's prints go out together on ${SHIPS_BY}, packed flat and posted anywhere in the world. Shipping is always included.`,
   },
 ];
 
@@ -47,7 +46,7 @@ function faqs(accountUrl) {
   const manage = accountUrl ? (
     <>
       Use the link in your order confirmation email, or sign in to{" "}
-      <a href={accountUrl} className="text-accent hover:underline">
+      <a href={accountUrl} className="link text-text-primary">
         your account
       </a>{" "}
       with the email you joined with.
@@ -59,7 +58,7 @@ function faqs(accountUrl) {
   return [
     {
       q: "When will I be charged?",
-      a: `Your first payment is taken when you join. After that, every member is billed on the ${BILLING_DAY} of each month, and that month's print ships by ${SHIPS_BY}. If you join after a month's prints have gone out, your first print arrives with the next batch.`,
+      a: `Your first payment is taken when you join, and you're billed on that same date each month after that. Prints go out together on ${SHIPS_BY} of each month, and each payment covers the next batch after it. Join any time before the end of the month, even on the last day, and you'll get the next month's print.`,
     },
     {
       q: "Where do you ship?",
@@ -100,7 +99,7 @@ function faqs(accountUrl) {
           membership, or email{" "}
           <a
             href="mailto:vanteroprints@gmail.com"
-            className="text-accent hover:underline"
+            className="link text-text-primary"
           >
             vanteroprints@gmail.com
           </a>{" "}
@@ -124,38 +123,42 @@ export default async function PrintClubPage() {
 
   return (
     <div className="pt-[122px]">
-      {/* Hero + join */}
-      <section className="max-w-site mx-auto px-6 lg:px-16 py-24">
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-16 lg:gap-24 items-start">
-          <div className="flex flex-col gap-3 xl:col-span-2 md:sticky md:top-40">
-            <div className="aspect-[5/7] relative rounded-sm overflow-hidden">
-              {images[0] ? (
-                <Image
-                  src={images[0].url}
-                  alt={images[0].altText || "A print club print"}
-                  fill
-                  className="object-cover rounded-sm"
-                  priority
-                />
-              ) : (
-                <div className="w-full h-full flex items-center justify-center border dark:border-white/10 border-black/20 rounded-sm">
-                  <span className="font-display text-7xl text-text-muted opacity-10">
-                    版
-                  </span>
-                </div>
-              )}
+      {/* Join */}
+      <section className="max-w-site mx-auto px-6 lg:px-16 py-14 lg:py-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-12 lg:gap-20 items-start">
+          <div className="flex flex-col gap-4 xl:col-span-2 md:sticky md:top-40">
+            <div className="sheet">
+              <div className="aspect-[5/7] relative">
+                {images[0] ? (
+                  <Image
+                    src={images[0].url}
+                    alt={images[0].altText || "A print club print"}
+                    fill
+                    sizes="(min-width: 768px) 40vw, 100vw"
+                    className="object-cover"
+                    priority
+                  />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center">
+                    <span className="font-display text-7xl text-text-muted opacity-30">
+                      版
+                    </span>
+                  </div>
+                )}
+              </div>
             </div>
             {images.length > 1 && (
               <div className="flex gap-2">
                 {images.slice(1, 6).map((img, i) => (
                   <div
                     key={i}
-                    className="w-16 aspect-square relative rounded-sm overflow-hidden"
+                    className="w-16 aspect-square relative overflow-hidden bg-sheet"
                   >
                     <Image
                       src={img.url}
                       alt={img.altText || ""}
                       fill
+                      sizes="64px"
                       className="object-cover"
                     />
                   </div>
@@ -164,31 +167,28 @@ export default async function PrintClubPage() {
             )}
           </div>
 
-          <div className="flex flex-col gap-8 xl:col-span-3 pt-2">
-            <div className="flex flex-col gap-4">
-              <span className="text-xs font-medium tracking-widest uppercase text-accent">
-                Print Club
-              </span>
-              <h1 className="font-display text-4xl lg:text-6xl font-normal tracking-tight leading-tight">
-                A new woodblock print, every month
+          <div className="flex flex-col gap-10 xl:col-span-3">
+            <div className="flex flex-col gap-5">
+              <p className="text-text-muted">The vanteroprints print club</p>
+              <h1 className="font-display text-[2.6rem] lg:text-6xl leading-[1.1]">
+                A new woodblock print in your mailbox every month
               </h1>
-              <p className="text-base text-text-secondary leading-loose max-w-lg">
-                Join the club and I&apos;ll mail you one original mokuhanga
-                print each month, carved and printed by hand in my studio. $20 a
-                month, shipping included wherever you are. Skip, pause, or
-                cancel whenever you like.
+              <p className="text-lg text-text-secondary leading-relaxed max-w-xl">
+                Each month I carve a new print and pull it by hand on washi,
+                then mail one to every member. $20 a month, shipping included
+                wherever you live. Skip, pause or cancel whenever you like.
               </p>
             </div>
 
             {options.length > 0 ? (
               <MembershipPicker options={options} />
             ) : (
-              <div className="py-6 border-y border-white/5 flex flex-col gap-3">
-                <p className="font-display text-xl">Opening soon.</p>
-                <p className="text-sm text-text-muted leading-relaxed">
+              <div className="py-6 border-y border-rule flex flex-col gap-3">
+                <p className="font-display text-2xl">Opening soon</p>
+                <p className="text-text-secondary leading-relaxed">
                   Memberships aren&apos;t open yet. Follow along on social media
                   or{" "}
-                  <Link href="/contact" className="text-accent hover:underline">
+                  <Link href="/contact" className="link text-text-primary">
                     get in touch
                   </Link>{" "}
                   to hear when they are.
@@ -200,20 +200,16 @@ export default async function PrintClubPage() {
       </section>
 
       {/* How it works */}
-      <section className="max-w-site mx-auto px-6 lg:px-16 py-16 border-t border-white/5">
-        <span className="text-xs font-medium tracking-widest uppercase text-accent block mb-10">
-          How it works
-        </span>
-        <ol className="grid grid-cols-1 md:grid-cols-3 gap-12 list-none">
+      <section className="max-w-site mx-auto px-6 lg:px-16 py-16 lg:py-20 border-t border-rule">
+        <h2 className="font-display text-3xl lg:text-4xl mb-12">How it works</h2>
+        <ol className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-14 list-none">
           {steps.map((step, i) => (
-            <li key={step.title} className="flex flex-col gap-3">
-              <span className="font-display text-3xl text-text-muted">
-                0{i + 1}
-              </span>
-              <h2 className="font-display text-2xl">{step.title}</h2>
-              <p className="text-sm text-text-secondary leading-loose">
-                {step.body}
-              </p>
+            <li key={step.title} className="flex flex-col gap-3 border-t border-text-primary pt-5">
+              <h3 className="font-display text-2xl flex items-baseline gap-3">
+                <span className="text-text-muted text-lg tabular-nums">{i + 1}</span>
+                {step.title}
+              </h3>
+              <p className="text-text-secondary leading-relaxed">{step.body}</p>
             </li>
           ))}
         </ol>
@@ -223,19 +219,16 @@ export default async function PrintClubPage() {
       {giftOptions.length > 0 && (
         <section
           id="gift"
-          className="max-w-site mx-auto px-6 lg:px-16 py-16 border-t border-white/5"
+          className="max-w-site mx-auto px-6 lg:px-16 py-16 lg:py-20 border-t border-rule"
         >
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20 items-start">
             <div className="flex flex-col gap-4 max-w-md">
-              <span className="text-xs font-medium tracking-widest uppercase text-accent">
-                Give the club
-              </span>
-              <h2 className="font-display text-4xl font-normal tracking-tight">
-                A gift that keeps arriving
+              <h2 className="font-display text-3xl lg:text-4xl">
+                Give the club as a gift
               </h2>
-              <p className="text-base text-text-secondary leading-loose">
+              <p className="text-lg text-text-secondary leading-relaxed">
                 Send someone a print a month for three, six or twelve months.
-                They get something handmade in the mail, and you only pay once.
+                You pay once, and it ends on its own.
               </p>
             </div>
             <GiftMembership options={giftOptions} />
@@ -244,27 +237,27 @@ export default async function PrintClubPage() {
       )}
 
       {/* FAQ */}
-      <section className="max-w-site mx-auto px-6 lg:px-16 py-16 border-t border-white/5">
-        <span className="text-xs font-medium tracking-widest uppercase text-accent block mb-10">
-          Questions
-        </span>
-        <div className="max-w-2xl flex flex-col">
-          {faqs(accountUrl).map((item) => (
-            <details
-              key={item.q}
-              className="group border-b dark:border-white/10 border-black/20 py-5"
-            >
-              <summary className="flex justify-between items-center gap-6 cursor-pointer list-none font-display text-lg text-text-primary">
-                {item.q}
-                <span className="text-text-muted text-xl transition-transform group-open:rotate-45">
-                  +
-                </span>
-              </summary>
-              <p className="text-sm text-text-secondary leading-loose pt-4">
-                {item.a}
-              </p>
-            </details>
-          ))}
+      <section className="max-w-site mx-auto px-6 lg:px-16 py-16 lg:py-20 border-t border-rule">
+        <div className="grid grid-cols-1 md:grid-cols-[1fr_2fr] gap-10 lg:gap-20">
+          <h2 className="font-display text-3xl lg:text-4xl">Questions</h2>
+          <div className="flex flex-col border-t border-rule">
+            {faqs(accountUrl).map((item) => (
+              <details key={item.q} className="group border-b border-rule">
+                <summary className="flex justify-between items-center gap-6 py-5 cursor-pointer list-none font-display text-xl text-text-primary [&::-webkit-details-marker]:hidden">
+                  {item.q}
+                  <span
+                    aria-hidden="true"
+                    className="text-text-muted text-2xl leading-none transition-transform motion-reduce:transition-none group-open:rotate-45"
+                  >
+                    +
+                  </span>
+                </summary>
+                <p className="text-text-secondary leading-relaxed pb-6 max-w-prose">
+                  {item.a}
+                </p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
     </div>

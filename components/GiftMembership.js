@@ -30,13 +30,13 @@ export default function GiftMembership({ options }) {
       setMessage("");
     } else {
       setError(
-        "Something went wrong adding that to your cart. Please try again.",
+        "That didn't go into your cart. Please try again.",
       );
     }
   }
 
   const inputClass =
-    "w-full bg-transparent border dark:border-white/10 border-black/20 rounded-sm px-4 py-3 text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent transition-colors";
+    "w-full bg-sheet border border-rule rounded-[2px] px-4 py-3 text-base text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent transition-colors";
 
   return (
     <form onSubmit={addGift} className="flex flex-col gap-5">
@@ -55,18 +55,18 @@ export default function GiftMembership({ options }) {
               aria-checked={checked}
               disabled={!option.availableForSale}
               onClick={() => setSelectedKey(option.key)}
-              className={`flex-1 min-w-[120px] border rounded-sm px-4 py-3 text-left transition-colors disabled:opacity-50 ${
+              className={`flex-1 min-w-[120px] border rounded-[2px] px-4 py-3 text-left transition-colors disabled:opacity-50 ${
                 checked
-                  ? "border-accent"
-                  : "dark:border-white/10 border-black/20 hover:border-text-muted"
+                  ? "border-accent bg-sheet"
+                  : "border-rule hover:border-text-muted"
               }`}
             >
-              <span className="block font-display text-base text-text-primary">
+              <span className="block font-display text-lg text-text-primary">
                 {option.deliveries > 1
                   ? `${option.deliveries} months`
                   : option.name}
               </span>
-              <span className="block text-sm text-accent mt-1">
+              <span className="block text-sm text-text-secondary mt-1 tabular-nums">
                 {formatPrice(option.charge.amount, option.charge.currencyCode)}
               </span>
             </button>
@@ -75,9 +75,7 @@ export default function GiftMembership({ options }) {
       </div>
 
       <label className="flex flex-col gap-2">
-        <span className="text-xs tracking-widest uppercase text-text-muted">
-          Recipient&apos;s name
-        </span>
+        <span className="text-sm text-text-secondary">Who it&apos;s for</span>
         <input
           required
           maxLength={100}
@@ -88,9 +86,7 @@ export default function GiftMembership({ options }) {
       </label>
 
       <label className="flex flex-col gap-2">
-        <span className="text-xs tracking-widest uppercase text-text-muted">
-          Gift note (optional)
-        </span>
+        <span className="text-sm text-text-secondary">A note to include (optional)</span>
         <textarea
           rows={3}
           maxLength={400}
@@ -100,7 +96,7 @@ export default function GiftMembership({ options }) {
         />
       </label>
 
-      <p className="text-xs text-text-muted leading-relaxed">
+      <p className="text-sm text-text-muted leading-relaxed">
         At checkout, enter the recipient&apos;s shipping address. I&apos;ll
         include your note with their first print. Gift memberships end on their
         own and never renew.
@@ -109,12 +105,16 @@ export default function GiftMembership({ options }) {
       <button
         type="submit"
         disabled={loading || !selected?.availableForSale}
-        className="w-full border border-black/50 dark:border-white/50 text-text-primary text-xs font-medium tracking-widest uppercase py-4 rounded-sm dark:hover:border-white hover:border-black transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+        className="btn-outline w-full"
       >
-        {loading ? "Adding..." : "Add gift to cart"}
+        {loading ? "Adding…" : "Add gift to cart"}
       </button>
 
-      {error && <p className="text-xs text-accent">{error}</p>}
+      {error && (
+        <p role="alert" className="text-sm text-seal">
+          {error}
+        </p>
+      )}
     </form>
   );
 }

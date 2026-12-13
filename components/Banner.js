@@ -8,13 +8,11 @@ export default function Banner() {
   if (dismissed) return null;
 
   return (
-    <div className="relative border-b dark:border-white/10 border-black/20 px-6 py-3 flex items-center justify-center">
-      <p className="text-xs tracking-widest uppercase text-accent text-center">
-        Free US shipping on orders $100+
-      </p>
+    <div className="relative bg-accent text-on-accent px-10 h-11 flex items-center justify-center">
+      <p className="text-sm text-center">Free US shipping on orders over $100</p>
       <button
         onClick={() => setDismissed(true)}
-        className="absolute right-4 text-accent/50 hover:text-accent transition-colors text-xl leading-none cursor-pointer"
+        className="absolute right-4 opacity-60 hover:opacity-100 transition-opacity text-xl leading-none cursor-pointer"
         aria-label="Dismiss"
       >
         ×

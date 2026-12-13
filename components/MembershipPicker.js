@@ -6,7 +6,7 @@ import { formatPrice } from "@/lib/shopify";
 
 function optionLabel(option) {
   if (option.recurring && option.deliveries === 1) return "Monthly";
-  if (option.deliveries > 1) return `${option.deliveries} months prepaid`;
+  if (option.deliveries > 1) return `${option.deliveries} months, paid up front`;
   return option.name;
 }
 
@@ -18,7 +18,7 @@ export default function MembershipPicker({ options }) {
 
   const selected = options.find((o) => o.key === selectedKey);
 
-  // Monthly per-print price is the baseline for "save X%".
+  // Monthly per-print price is the baseline for savings.
   const monthly = options.find((o) => o.deliveries === 1);
   const basePerPrint = monthly ? parseFloat(monthly.charge.amount) : null;
 
@@ -26,13 +26,13 @@ export default function MembershipPicker({ options }) {
     (line) =>
       line.sellingPlanAllocation &&
       options.some(
-        (o) => o.sellingPlanId === line.sellingPlanAllocation.sellingPlan.id,
-      ),
+        (o) => o.sellingPlanId === line.sellingPlanAllocation.sellingPlan.id
+      )
   );
 
   if (available.length === 0) {
     return (
-      <p className="text-sm text-text-muted py-4 border-y border-white/5">
+      <p className="text-text-secondary py-4 border-y border-rule">
         Memberships are closed for the moment. Check back soon.
       </p>
     );
@@ -43,96 +43,81 @@ export default function MembershipPicker({ options }) {
     const ok = await addToCart(selected.variantId, 1, {
       sellingPlanId: selected.sellingPlanId,
     });
-    if (!ok)
-      setError(
-        "Something went wrong adding that to your cart. Please try again.",
-      );
+    if (!ok) setError("That didn't go into your cart. Please try again.");
   }
 
   return (
     <div className="flex flex-col gap-6">
-      <fieldset className="flex flex-col gap-3">
-        <legend className="text-xs tracking-widest uppercase text-text-muted mb-3">
-          Choose your membership
-        </legend>
-        {options.map((option) => {
-          const perPrint = option.perDelivery || option.charge;
-          const savings =
-            basePerPrint && option.deliveries > 1
-              ? Math.round(
-                  (1 - parseFloat(perPrint.amount) / basePerPrint) * 100,
-                )
-              : 0;
-          const checked = option.key === selectedKey;
+      <fieldset>
+        <legend className="sr-only">Choose a membership</legend>
+        <div className="border-t border-rule">
+          {options.map((option) => {
+            const perPrint = option.perDelivery || option.charge;
+            const savings =
+              basePerPrint && option.deliveries > 1
+                ? Math.round(
+                    (1 - parseFloat(perPrint.amount) / basePerPrint) * 100
+                  )
+                : 0;
+            const checked = option.key === selectedKey;
 
-          return (
-            <label
-              key={option.key}
-              className={`flex items-center justify-between gap-4 border rounded-sm px-5 py-4 cursor-pointer transition-colors ${
-                checked
-                  ? "border-accent"
-                  : "dark:border-white/10 border-black/20 hover:border-text-muted"
-              } ${option.availableForSale ? "" : "opacity-50 cursor-not-allowed"}`}
-            >
-              <span className="flex items-center gap-4">
-                <input
-                  type="radio"
-                  name="membership"
-                  value={option.key}
-                  checked={checked}
-                  disabled={!option.availableForSale}
-                  onChange={() => setSelectedKey(option.key)}
-                  className="accent-[#c0392b]"
-                />
-                <span className="flex flex-col gap-1">
-                  <span className="font-display text-lg text-text-primary">
-                    {optionLabel(option)}
-                  </span>
-                  <span className="text-xs text-text-muted tracking-wide">
-                    {option.deliveries > 1
-                      ? `${formatPrice(option.charge.amount, option.charge.currencyCode)} every ${option.deliveries} months`
-                      : "Billed monthly · cancel any time"}
+            return (
+              <label
+                key={option.key}
+                className={`flex items-center justify-between gap-4 border-b border-rule px-4 py-5 cursor-pointer transition-colors ${
+                  checked ? "bg-sheet" : "hover:bg-sheet/60"
+                } ${option.availableForSale ? "" : "opacity-50 cursor-not-allowed"}`}
+              >
+                <span className="flex items-center gap-4">
+                  <input
+                    type="radio"
+                    name="membership"
+                    value={option.key}
+                    checked={checked}
+                    disabled={!option.availableForSale}
+                    onChange={() => setSelectedKey(option.key)}
+                    className="accent-[var(--indigo)] w-4 h-4"
+                  />
+                  <span className="flex flex-col gap-0.5">
+                    <span className="font-display text-xl text-text-primary">
+                      {optionLabel(option)}
+                    </span>
+                    <span className="text-sm text-text-muted">
+                      {option.deliveries > 1
+                        ? `${formatPrice(option.charge.amount, option.charge.currencyCode)} for ${option.deliveries} prints${savings > 0 ? `, ${savings}% less per print` : ""}`
+                        : "Cancel any time"}
+                    </span>
                   </span>
                 </span>
-              </span>
-              <span className="flex flex-col items-end gap-1">
-                <span className="font-display text-xl text-accent whitespace-nowrap">
+                <span className="font-display text-xl text-text-primary whitespace-nowrap tabular-nums">
                   {formatPrice(perPrint.amount, perPrint.currencyCode)}
-                  <span className="text-xs text-text-muted"> / print</span>
+                  <span className="text-sm text-text-muted font-body"> a print</span>
                 </span>
-                {savings > 0 && (
-                  <span className="text-[10px] tracking-widest uppercase text-accent">
-                    Save {savings}%
-                  </span>
-                )}
-              </span>
-            </label>
-          );
-        })}
+              </label>
+            );
+          })}
+        </div>
       </fieldset>
 
-      <p className="text-xs text-text-muted tracking-wide">
-        Shipping is included, worldwide.
-      </p>
-
       {inCart ? (
-        <button
-          onClick={() => setOpen(true)}
-          className="w-full border border-accent text-accent text-xs font-medium tracking-widest uppercase py-4 rounded-sm hover:opacity-85 transition-opacity"
-        >
-          In your cart · view cart
+        <button onClick={() => setOpen(true)} className="btn-outline w-full">
+          It&apos;s in your cart. View cart
         </button>
       ) : (
         <button
           onClick={join}
           disabled={loading || !selected?.availableForSale}
-          className="w-full bg-[#c0392b] text-white text-xs font-medium tracking-widest uppercase py-4 rounded-sm hover:bg-[#a93226] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          className="btn-ink w-full"
         >
-          {loading ? "Adding..." : "Join the club"}
+          {loading ? "Adding…" : "Join the club"}
         </button>
       )}
 
-      {error && <p className="text-xs text-accent">{error}</p>}
+      {error && (
+        <p role="alert" className="text-sm text-seal">
+          {error}
+        </p>
+      )}
     </div>
   );
 }

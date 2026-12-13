@@ -1,35 +1,41 @@
 import Link from "next/link";
-// import NewsletterForm from "./NewsletterForm";
+import Seal from "@/components/Seal";
 import socials from "@/public/icon/socials";
+
+const links = [
+  { href: "/", label: "Prints" },
+  { href: "/print-club", label: "Print club" },
+  { href: "/contact", label: "Contact" },
+];
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/5 py-8">
-      {/* <footer className="border-t border-white/5 pt-16 pb-8"> */}
-      <div className="max-w-site mx-auto px-6 lg:px-16">
-        {/* <div className="grid grid-cols-1 md:grid-cols-2 gap-16 pb-12 border-b border-white/5">
-          <div>
-            <span className="font-display text-base tracking-widest block mb-3">
-              vanteroprints
-            </span>
-            <p className="text-sm text-text-muted leading-relaxed">
-              Hand-carved Japanese woodblock prints.
-            </p>
+    <footer className="border-t border-rule mt-16">
+      <div className="max-w-site mx-auto px-6 lg:px-16 py-12 flex flex-col md:flex-row md:items-end justify-between gap-10">
+        <div className="flex flex-col gap-3">
+          <div className="flex items-center gap-3">
+            <Seal size={24} />
+            <span className="font-display text-xl">vanteroprints</span>
           </div>
-          <div>
-            <p className="text-xs tracking-widest uppercase text-text-muted mb-4">
-              New prints. No noise.
-            </p>
-            <NewsletterForm />
-          </div>
-        </div> */}
-
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          {/* <div className="flex flex-wrap items-center justify-between gap-4 pt-8"> */}
-          <p className="text-xs tracking-widest text-text-muted hover:text-text-primary transition-colors">
-            © {new Date().getFullYear()} vanteroprints
+          <p className="text-sm text-text-muted max-w-xs leading-relaxed">
+            Japanese woodblock prints, carved and printed by hand in Chicago.
           </p>
-          <div className="flex gap-6">
+        </div>
+
+        <div className="flex flex-col gap-5 md:items-end">
+          <ul className="flex gap-6 list-none">
+            {links.map(({ href, label }) => (
+              <li key={href}>
+                <Link
+                  href={href}
+                  className="text-sm text-text-secondary hover:text-text-primary transition-colors"
+                >
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="flex gap-5">
             {socials.map((s) => (
               <a
                 key={s.label}
@@ -43,20 +49,9 @@ export default function Footer() {
               </a>
             ))}
           </div>
-          <div className="flex gap-6">
-            {[
-              { href: "/print-club", label: "print club" },
-              { href: "/contact", label: "contact" },
-            ].map(({ href, label }) => (
-              <Link
-                key={href}
-                href={href}
-                className="text-xs tracking-widest uppercase text-text-muted hover:text-text-primary transition-colors"
-              >
-                {label}
-              </Link>
-            ))}
-          </div>
+          <p className="text-xs text-text-muted">
+            © {new Date().getFullYear()} vanteroprints
+          </p>
         </div>
       </div>
     </footer>

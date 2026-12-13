@@ -1,28 +1,60 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+  Paper & ink.
+  Light: unbleached kozo washi, sumi ink, aizome indigo.
+  Dark:  an indigo-dyed sheet with paper-coloured ink.
+  Vermilion is kept for the seal only.
+*/
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+:root {
+  --paper: #e9e6dc;
+  --sheet: #f3f1ea;
+  --ink: #23211e;
+  --ink-soft: #4a4740;
+  --ink-faint: #77736a;
+  --rule: #cfcabc;
+  --indigo: #263a5b;
+  --indigo-deep: #1b2b45;
+  --on-indigo: #f3f1ea;
+  --seal: #b8392b;
+  --grain-color: 0.14 0.13 0.11;
+  --grain-alpha: 0.28;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --paper: #18202e;
+    --sheet: #202a3b;
+    --ink: #e6e1d4;
+    --ink-soft: #bdb7a8;
+    --ink-faint: #8e8a7e;
+    --rule: #33405a;
+    --indigo: #c9d3e6;
+    --indigo-deep: #e6e1d4;
+    --on-indigo: #18202e;
+    --seal: #c8463a;
+    --grain-color: 0.9 0.88 0.83;
+    --grain-alpha: 0.18;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@theme inline {
+  --color-paper: var(--paper);
+  --color-sheet: var(--sheet);
+  --color-rule: var(--rule);
+  --color-text-primary: var(--ink);
+  --color-text-secondary: var(--ink-soft);
+  --color-text-muted: var(--ink-faint);
+  --color-accent: var(--indigo);
+  --color-accent-deep: var(--indigo-deep);
+  --color-on-accent: var(--on-indigo);
+  --color-seal: var(--seal);
+
+  --font-display: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+  --font-body: "Zen Kaku Gothic New", "Hiragino Sans", system-ui, sans-serif;
+
+  --container-site: 76rem;
 }
 
 html {
@@ -31,7 +63,113 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Table */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+/* Washi: a fine, even grain. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: var(--grain-alpha);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.2 -.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+@media (prefers-color-scheme: dark) {
+  body::before {
+    mix-blend-mode: screen;
+  }
+}
+
+::selection {
+  background: var(--indigo);
+  color: var(--on-indigo);
+}
+
+:focus-visible {
+  outline: 2px solid var(--indigo);
+  outline-offset: 3px;
+}
+
+@layer components {
+  /* Primary action: a solid block of indigo, like a printed colour field. */
+  .btn-ink {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: var(--indigo);
+    color: var(--on-indigo);
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    padding: 0.95rem 1.5rem;
+    border-radius: 2px;
+    transition: background-color 150ms;
+    cursor: pointer;
+  }
+  .btn-ink:hover {
+    background: var(--indigo-deep);
+  }
+  .btn-ink:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 0.95rem 1.5rem;
+    border-radius: 2px;
+    transition: background-color 150ms, color 150ms;
+    cursor: pointer;
+  }
+  .btn-outline:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .btn-outline:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* A print mounted on a sheet with a margin around it. */
+  .sheet {
+    background: var(--sheet);
+    padding: 7%;
+    box-shadow: 0 1px 0 var(--rule);
+  }
+
+  .link {
+    text-decoration: underline;
+    text-decoration-color: var(--rule);
+    text-underline-offset: 0.25em;
+    transition: text-decoration-color 150ms;
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* Product description tables from Shopify */
 
 .product-description table {
   width: 100% !important;
@@ -39,14 +177,14 @@ html {
 }
 .product-description td {
   padding: 0.75rem 0 !important;
-  font-size: 0.875rem !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+  font-size: 0.9rem !important;
+  border-bottom: 1px solid var(--rule) !important;
 }
 .product-description td:first-child {
-  text-transform: uppercase !important;
-  letter-spacing: 0.1em !important;
+  color: var(--ink-faint) !important;
 }
 .product-description td:last-child {
+  font-family: var(--font-display) !important;
   font-size: 1rem !important;
   text-align: right !important;
 }

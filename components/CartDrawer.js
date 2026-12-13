@@ -23,18 +23,20 @@ export default function CartDrawer() {
     <>
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50"
+        className="fixed inset-0 bg-[#0e131c]/45 z-50"
         onClick={() => setOpen(false)}
       />
 
       {/* Drawer */}
-      <div className="fixed top-0 right-0 h-full w-full max-w-md dark:bg-black bg-white border-l border-white/5 z-50 flex flex-col">
+      <div role="dialog"
+        aria-label="Cart"
+        className="fixed top-0 right-0 h-full w-full max-w-md bg-paper border-l border-rule z-50 flex flex-col">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-5 border-b border-white/5">
-          <span className="font-display text-lg flex items-center gap-1.5">
+        <div className="flex items-center justify-between px-6 h-[78px] border-b border-rule">
+          <span className="font-display text-2xl flex items-baseline gap-2">
             Cart{" "}
             {itemCount > 0 && (
-              <span className="text-text-muted text-sm">({itemCount})</span>
+              <span className="text-text-muted text-base">{itemCount}</span>
             )}
           </span>
           <button
@@ -49,7 +51,7 @@ export default function CartDrawer() {
         {/* Items */}
         <div className="flex-1 overflow-y-auto px-6 py-6">
           {lineItems.length === 0 ? (
-            <p className="text-text-muted text-sm">Your cart is empty.</p>
+            <p className="text-text-secondary">Your cart is empty.</p>
           ) : (
             <div className="flex flex-col gap-6">
               {lineItems.map((line) => {
@@ -59,7 +61,7 @@ export default function CartDrawer() {
 
                 return (
                   <div key={line.id} className="flex gap-4">
-                    <div className="w-20 aspect-[5/7] relative bg-ink-muted border border-white/5 rounded-sm overflow-hidden flex-shrink-0">
+                    <div className="w-20 aspect-[5/7] relative bg-sheet overflow-hidden flex-shrink-0">
                       {image && (
                         <Image
                           src={image.url}
@@ -71,7 +73,7 @@ export default function CartDrawer() {
                     </div>
 
                     <div className="flex flex-col gap-1 flex-1">
-                      <span className="font-display text-base text-text-primary">
+                      <span className="font-display text-lg text-text-primary leading-snug">
                         {product.title}
                       </span>
                       {variant.title !== "Default Title" && (
@@ -91,7 +93,7 @@ export default function CartDrawer() {
                             Gift for {a.value}
                           </span>
                         ))}
-                      <span className="text-base text-accent mt-1">
+                      <span className="text-base text-text-primary mt-1 tabular-nums">
                         {formatPrice(
                           variant.price.amount,
                           variant.price.currencyCode,
@@ -101,11 +103,12 @@ export default function CartDrawer() {
                       {/* Quantity controls */}
                       <div className="flex items-center gap-3 mt-2">
                         <button
+                          aria-label="Decrease quantity"
                           onClick={() =>
                             updateQuantity(line.id, line.quantity - 1)
                           }
                           disabled={loading}
-                          className="w-6 h-6 border border-white/10 text-text-muted hover:text-text-primary hover:border-white/20 transition-colors rounded-sm flex items-center justify-center text-base disabled:opacity-50"
+                          className="w-7 h-7 border border-rule text-text-muted hover:text-text-primary hover:border-text-muted transition-colors rounded-[2px] flex items-center justify-center text-base disabled:opacity-50"
                         >
                           −
                         </button>
@@ -113,11 +116,12 @@ export default function CartDrawer() {
                           {line.quantity}
                         </span>
                         <button
+                          aria-label="Increase quantity"
                           onClick={() =>
                             updateQuantity(line.id, line.quantity + 1)
                           }
                           disabled={loading}
-                          className="w-6 h-6 border border-white/10 text-text-muted hover:text-text-primary hover:border-white/20 transition-colors rounded-sm flex items-center justify-center text-base disabled:opacity-50"
+                          className="w-7 h-7 border border-rule text-text-muted hover:text-text-primary hover:border-text-muted transition-colors rounded-[2px] flex items-center justify-center text-base disabled:opacity-50"
                         >
                           +
                         </button>
@@ -141,18 +145,16 @@ export default function CartDrawer() {
 
         {/* Footer */}
         {lineItems.length > 0 && (
-          <div className="px-6 py-6 border-t border-white/5 flex flex-col gap-4">
+          <div className="px-6 py-6 border-t border-rule flex flex-col gap-4">
             <div className="flex justify-between items-baseline">
-              <span className="text-xs tracking-widest uppercase text-text-muted">
-                Total
-              </span>
-              <span className="font-display text-2xl text-accent">
+              <span className="text-text-secondary">Total</span>
+              <span className="font-display text-2xl text-text-primary">
                 {total && formatPrice(total.amount, total.currencyCode)}
               </span>
             </div>
             <a
               href={checkoutUrl}
-              className="w-full bg-accent text-ink text-xs font-medium tracking-widest uppercase py-4 text-center rounded-sm hover:opacity-85 transition-opacity"
+              className="btn-ink w-full"
             >
               Checkout
             </a>
