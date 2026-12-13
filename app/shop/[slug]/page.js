@@ -1,6 +1,6 @@
 import { notFound, redirect } from "next/navigation";
 import Image from "next/image";
-import PrintImage from "@/components/PrintImage";
+import PrintImage, { isLandscape } from "@/components/PrintImage";
 import {
   getProduct,
   getAllProducts,
@@ -45,17 +45,23 @@ export default async function ProductPage({ params }) {
   const images = product.images?.edges?.map((e) => e.node) || [];
   const variants = product.variants?.edges?.map((e) => e.node) || [];
   const mainImage = images[0];
+  const wide = isLandscape(mainImage);
 
   return (
     <div className="pt-[var(--nav-h)]">
       <div className="max-w-site mx-auto px-6 lg:px-16 py-14 lg:py-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-16 lg:gap-24 items-start">
+        <div
+          className={`grid grid-cols-1 gap-16 lg:gap-24 items-start ${wide ? "" : "md:grid-cols-2 xl:grid-cols-5"}`}
+        >
           {/* Images */}
-          <div className="flex flex-col gap-4 xl:col-span-2 md:sticky md:top-40">
+          <div
+            className={`flex flex-col gap-4 ${wide ? "" : "xl:col-span-2 md:sticky md:top-40"}`}
+          >
             <PrintImage
               image={mainImage}
               alt={product.title}
-              sizes="(min-width: 768px) 45vw, 100vw"
+              sizes={wide ? "100vw" : "(min-width: 768px) 45vw, 100vw"}
+              maxHeight={wide ? "60vh" : "80vh"}
               priority
             />
             {images.length > 1 && (
@@ -79,7 +85,9 @@ export default async function ProductPage({ params }) {
           </div>
 
           {/* Details */}
-          <div className="flex flex-col gap-8 xl:col-span-3 pt-2">
+          <div
+            className={`flex flex-col gap-8 pt-2 ${wide ? "max-w-2xl" : "xl:col-span-3"}`}
+          >
             <div className="flex flex-col gap-3">
               <p className="text-sm text-text-muted">Mokuhanga print</p>
               <h1 className="font-display text-4xl lg:text-5xl leading-tight">

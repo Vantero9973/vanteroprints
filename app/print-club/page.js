@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import PrintImage from "@/components/PrintImage";
+import PrintImage, { isLandscape } from "@/components/PrintImage";
 import {
   getSubscriptionProduct,
   getMembershipOptions,
@@ -128,17 +128,24 @@ export default async function PrintClubPage() {
   );
   const images = club?.images?.edges?.map((e) => e.node) || [];
   const accountUrl = getStoreAccountUrl();
+  // Landscape photos go full width on top; portrait ones sit beside the text.
+  const wide = isLandscape(images[0]);
 
   return (
     <div className="pt-[var(--nav-h)]">
       {/* Join */}
       <section className="max-w-site mx-auto px-6 lg:px-16 py-14 lg:py-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-12 lg:gap-20 items-start">
-          <div className="flex flex-col gap-4 xl:col-span-2 md:sticky md:top-40">
+        <div
+          className={`grid grid-cols-1 gap-12 lg:gap-20 items-start ${wide ? "" : "md:grid-cols-2 xl:grid-cols-5"}`}
+        >
+          <div
+            className={`flex flex-col gap-4 ${wide ? "" : "xl:col-span-2 md:sticky md:top-40"}`}
+          >
             <PrintImage
               image={images[0]}
               alt="A print club print"
-              sizes="(min-width: 768px) 40vw, 100vw"
+              sizes={wide ? "100vw" : "(min-width: 768px) 40vw, 100vw"}
+              maxHeight={wide ? "60vh" : "80vh"}
               priority
             />
             {images.length > 1 && (
@@ -161,7 +168,13 @@ export default async function PrintClubPage() {
             )}
           </div>
 
-          <div className="flex flex-col gap-10 xl:col-span-3">
+          <div
+            className={
+              wide
+                ? "grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-start"
+                : "flex flex-col gap-10 xl:col-span-3"
+            }
+          >
             <div className="flex flex-col gap-5">
               <p className="text-text-muted">The vanteroprints print club</p>
               <h1 className="font-display text-[2.6rem] lg:text-6xl leading-[1.1]">

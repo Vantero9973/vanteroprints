@@ -5,12 +5,20 @@ import Image from "next/image";
 // "natural": full width at the photo's own aspect ratio (product and club pages).
 // "tile":    fits inside a 5:7 tile so grids line up; any spare space is the
 //            page background, so there is no visible box around the photo.
+// Wider than tall (with a little leeway), e.g. a landscape mockup.
+export function isLandscape(image) {
+  return Boolean(
+    image?.width && image?.height && image.width > image.height * 1.05,
+  );
+}
+
 export default function PrintImage({
   image,
   alt,
   sizes,
   priority = false,
   mode = "natural",
+  maxHeight = "80vh",
 }) {
   if (!image) {
     return (
@@ -47,7 +55,8 @@ export default function PrintImage({
       height={image.height}
       sizes={sizes}
       priority={priority}
-      className="w-full h-auto max-h-[80vh] object-contain object-left-top"
+      className="w-full h-auto object-contain"
+      style={{ maxHeight }}
     />
   );
 }
