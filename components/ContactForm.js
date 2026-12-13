@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-const TOPICS = ["A print", "A commission", "The print club", "Something else"];
+const TOPICS = ["A print", "The print club", "A commission", "Something else"];
 
 const field =
   "w-full bg-sheet border border-rule rounded-[2px] px-4 py-3 text-base text-text-primary placeholder:text-text-muted focus:outline-none focus:border-accent transition-colors";
