@@ -3,8 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import Banner from "@/components/Banner";
-import Seal from "@/components/Seal";
 import socials from "@/public/icon/socials";
 
 const links = [
@@ -18,15 +16,19 @@ export default function Nav() {
   const [open, setOpen] = useState(false);
 
   const isActive = (href) =>
-    href === "/" ? pathname === "/" || pathname.startsWith("/shop") : pathname === href;
+    href === "/"
+      ? pathname === "/" || pathname.startsWith("/shop")
+      : pathname === href;
 
   return (
     <nav className="fixed bg-paper top-0 left-0 right-0 z-50">
-      <Banner />
       <div className="border-b border-rule">
         <div className="max-w-site mx-auto px-6 lg:px-16 h-[78px] flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-3" aria-label="vanteroprints, home">
-            <Seal size={30} />
+          <Link
+            href="/"
+            className="flex items-center gap-3"
+            aria-label="vanteroprints, home"
+          >
             <span className="font-display text-2xl lg:text-[1.7rem] text-text-primary">
               vanteroprints
             </span>

@@ -46,30 +46,28 @@ export default async function ProductPage({ params }) {
   const mainImage = images[0];
 
   return (
-    <div className="pt-[122px]">
+    <div className="pt-[79px]">
       <div className="max-w-site mx-auto px-6 lg:px-16 py-14 lg:py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-16 lg:gap-24 items-start">
           {/* Images */}
           <div className="flex flex-col gap-4 xl:col-span-2 md:sticky md:top-40">
-            <div className="sheet">
-              <div className="aspect-[5/7] relative">
-                {mainImage ? (
-                  <Image
-                    src={mainImage.url}
-                    alt={mainImage.altText || product.title}
-                    fill
-                    sizes="(min-width: 768px) 45vw, 100vw"
-                    className="object-cover"
-                    priority
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center">
-                    <span className="font-display text-7xl text-text-muted opacity-30">
-                      版
-                    </span>
-                  </div>
-                )}
-              </div>
+            <div className="aspect-[5/7] relative bg-sheet">
+              {mainImage ? (
+                <Image
+                  src={mainImage.url}
+                  alt={mainImage.altText || product.title}
+                  fill
+                  sizes="(min-width: 768px) 45vw, 100vw"
+                  className="object-cover"
+                  priority
+                />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center">
+                  <span className="font-display text-7xl text-text-muted opacity-30">
+                    版
+                  </span>
+                </div>
+              )}
             </div>
             {images.length > 1 && (
               <div className="flex gap-2">

@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Seal from "@/components/Seal";
 import socials from "@/public/icon/socials";
 
 const links = [
@@ -14,7 +13,6 @@ export default function Footer() {
       <div className="max-w-site mx-auto px-6 lg:px-16 py-12 flex flex-col md:flex-row md:items-end justify-between gap-10">
         <div className="flex flex-col gap-3">
           <div className="flex items-center gap-3">
-            <Seal size={24} />
             <span className="font-display text-xl">vanteroprints</span>
           </div>
           <p className="text-sm text-text-muted max-w-xs leading-relaxed">

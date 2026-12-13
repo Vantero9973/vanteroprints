@@ -151,12 +151,6 @@ body::before {
     cursor: not-allowed;
   }
 
-  /* A print mounted on a sheet with a margin around it. */
-  .sheet {
-    background: var(--sheet);
-    padding: 7%;
-    box-shadow: 0 1px 0 var(--rule);
-  }
 
   .link {
     text-decoration: underline;

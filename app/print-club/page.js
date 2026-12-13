@@ -122,30 +122,28 @@ export default async function PrintClubPage() {
   const accountUrl = getStoreAccountUrl();
 
   return (
-    <div className="pt-[122px]">
+    <div className="pt-[79px]">
       {/* Join */}
       <section className="max-w-site mx-auto px-6 lg:px-16 py-14 lg:py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-12 lg:gap-20 items-start">
           <div className="flex flex-col gap-4 xl:col-span-2 md:sticky md:top-40">
-            <div className="sheet">
-              <div className="aspect-[5/7] relative">
-                {images[0] ? (
-                  <Image
-                    src={images[0].url}
-                    alt={images[0].altText || "A print club print"}
-                    fill
-                    sizes="(min-width: 768px) 40vw, 100vw"
-                    className="object-cover"
-                    priority
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center">
-                    <span className="font-display text-7xl text-text-muted opacity-30">
-                      版
-                    </span>
-                  </div>
-                )}
-              </div>
+            <div className="aspect-[5/7] relative bg-sheet">
+              {images[0] ? (
+                <Image
+                  src={images[0].url}
+                  alt={images[0].altText || "A print club print"}
+                  fill
+                  sizes="(min-width: 768px) 40vw, 100vw"
+                  className="object-cover"
+                  priority
+                />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center">
+                  <span className="font-display text-7xl text-text-muted opacity-30">
+                    版
+                  </span>
+                </div>
+              )}
             </div>
             {images.length > 1 && (
               <div className="flex gap-2">
@@ -201,12 +199,19 @@ export default async function PrintClubPage() {
 
       {/* How it works */}
       <section className="max-w-site mx-auto px-6 lg:px-16 py-16 lg:py-20 border-t border-rule">
-        <h2 className="font-display text-3xl lg:text-4xl mb-12">How it works</h2>
+        <h2 className="font-display text-3xl lg:text-4xl mb-12">
+          How it works
+        </h2>
         <ol className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-14 list-none">
           {steps.map((step, i) => (
-            <li key={step.title} className="flex flex-col gap-3 border-t border-text-primary pt-5">
+            <li
+              key={step.title}
+              className="flex flex-col gap-3 border-t border-text-primary pt-5"
+            >
               <h3 className="font-display text-2xl flex items-baseline gap-3">
-                <span className="text-text-muted text-lg tabular-nums">{i + 1}</span>
+                <span className="text-text-muted text-lg tabular-nums">
+                  {i + 1}
+                </span>
                 {step.title}
               </h3>
               <p className="text-text-secondary leading-relaxed">{step.body}</p>
