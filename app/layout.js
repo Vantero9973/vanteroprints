@@ -11,6 +11,16 @@ import { CartProvider } from "@/context/CartContext";
 import FloatingCartButton from "@/components/CartButton";
 import { Analytics } from "@vercel/analytics/next";
 
+// Colours the phone's status bar / browser chrome to match the page, and lets
+// the header extend under the notch so page content never shows above it.
+export const viewport = {
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#e9e6dc" },
+    { media: "(prefers-color-scheme: dark)", color: "#18202e" },
+  ],
+};
+
 export const metadata = {
   title: {
     default: "vanteroprints",

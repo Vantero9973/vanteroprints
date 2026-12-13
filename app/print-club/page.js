@@ -129,7 +129,7 @@ export default async function PrintClubPage() {
   const accountUrl = getStoreAccountUrl();
 
   return (
-    <div className="pt-[79px]">
+    <div className="pt-[var(--nav-h)]">
       {/* Join */}
       <section className="max-w-site mx-auto px-6 lg:px-16 py-14 lg:py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-12 lg:gap-20 items-start">

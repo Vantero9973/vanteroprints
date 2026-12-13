@@ -16,7 +16,7 @@ export default function ContactPage() {
   const formReady = Boolean(process.env.RESEND_API_KEY);
 
   return (
-    <div className="pt-[79px]">
+    <div className="pt-[var(--nav-h)]">
       <div className="max-w-site mx-auto px-6 lg:px-16 py-16 lg:py-24">
         <div
           className={

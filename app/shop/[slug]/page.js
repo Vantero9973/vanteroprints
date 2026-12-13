@@ -46,7 +46,7 @@ export default async function ProductPage({ params }) {
   const mainImage = images[0];
 
   return (
-    <div className="pt-[79px]">
+    <div className="pt-[var(--nav-h)]">
       <div className="max-w-site mx-auto px-6 lg:px-16 py-14 lg:py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-16 lg:gap-24 items-start">
           {/* Images */}
