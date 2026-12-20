@@ -6,6 +6,7 @@ import {
   PRINT_CLUB_HANDLE,
   PRINT_CLUB_GIFT_HANDLE,
 } from "@/lib/shopify";
+import PrintImage from "@/components/PrintImage";
 import MembershipPicker from "@/components/MembershipPicker";
 import GiftMembership from "@/components/GiftMembership";
 
@@ -125,41 +126,65 @@ export default async function PrintClubPage() {
     (o) => !o.sellingPlanId && o.deliveries > 1,
   );
   const accountUrl = getStoreAccountUrl();
+  // First photo on the Print Club product in Shopify; none means text only.
+  const photo = club?.images?.edges?.[0]?.node || null;
+
+  const intro = (
+    <div className="flex flex-col gap-5">
+      <p className="text-text-muted">The vanteroprints print club</p>
+      <h1 className="font-display text-[2.6rem] lg:text-6xl leading-[1.1]">
+        A new woodblock print in your mailbox every month
+      </h1>
+      <p className="text-lg text-text-secondary leading-relaxed max-w-xl">
+        Each month I carve a new print and pull it by hand on washi, then mail
+        one to every member. Club prints are made only for members and never
+        sold in the shop. $20 a month, shipping included wherever you live.
+        Skip, pause or cancel whenever you like.
+      </p>
+    </div>
+  );
+
+  const join =
+    options.length + upfrontOptions.length > 0 ? (
+      <MembershipPicker options={[...options, ...upfrontOptions]} />
+    ) : (
+      <div className="py-6 border-y border-rule flex flex-col gap-3">
+        <p className="font-display text-2xl">Opening soon</p>
+        <p className="text-text-secondary leading-relaxed">
+          Memberships aren&apos;t open yet. Follow along on social media or{" "}
+          <Link href="/contact" className="link text-text-primary">
+            get in touch
+          </Link>{" "}
+          to hear when they are.
+        </p>
+      </div>
+    );
 
   return (
     <div className="pt-[var(--nav-h)]">
       {/* Join */}
       <section className="max-w-site mx-auto px-6 lg:px-16 py-14 lg:py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-start">
-          <div className="flex flex-col gap-5">
-            <p className="text-text-muted">The vanteroprints print club</p>
-            <h1 className="font-display text-[2.6rem] lg:text-6xl leading-[1.1]">
-              A new woodblock print in your mailbox every month
-            </h1>
-            <p className="text-lg text-text-secondary leading-relaxed max-w-xl">
-              Each month I carve a new print and pull it by hand on washi, then
-              mail one to every member. Club prints are made only for members
-              and never sold in the shop. $20 a month, shipping included
-              wherever you live. Skip, pause or cancel whenever you like.
-            </p>
-          </div>
-
-          {options.length + upfrontOptions.length > 0 ? (
-            <MembershipPicker options={[...options, ...upfrontOptions]} />
-          ) : (
-            <div className="py-6 border-y border-rule flex flex-col gap-3">
-              <p className="font-display text-2xl">Opening soon</p>
-              <p className="text-text-secondary leading-relaxed">
-                Memberships aren&apos;t open yet. Follow along on social media
-                or{" "}
-                <Link href="/contact" className="link text-text-primary">
-                  get in touch
-                </Link>{" "}
-                to hear when they are.
-              </p>
+        {photo ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-12 lg:gap-20 items-start">
+            <div className="xl:col-span-2 md:sticky md:top-[calc(var(--nav-h)+2rem)]">
+              <PrintImage
+                image={photo}
+                alt="This month's print club print"
+                sizes="(min-width: 768px) 40vw, 100vw"
+                priority
+              />
             </div>
-          )}
-        </div>
+            <div className="flex flex-col gap-10 xl:col-span-3">
+              {intro}
+              {join}
+            </div>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-start">
+            {intro}
+            {join}
+          </div>
+        )}
       </section>
 
       {/* How it works */}
