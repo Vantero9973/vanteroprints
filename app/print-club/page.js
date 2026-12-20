@@ -174,7 +174,7 @@ export default async function PrintClubPage() {
           <div
             className={`grid grid-cols-1 gap-12 items-start ${
               wide
-                ? "lg:grid-cols-[1.25fr_1fr] lg:gap-16"
+                ? "lg:grid-cols-[1.1fr_1fr] lg:gap-16"
                 : "md:grid-cols-2 xl:grid-cols-5 lg:gap-20"
             }`}
           >
