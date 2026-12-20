@@ -1,10 +1,10 @@
 import Image from "next/image";
 
-// Shows a print photo without cropping it, whatever its shape.
+// Shows a print photo. Only grid tiles crop; everywhere else shows the whole photo.
 //
 // "natural": full width at the photo's own aspect ratio (product and club pages).
-// "tile":    fits inside a 5:7 tile so grids line up; any spare space is the
-//            page background, so there is no visible box around the photo.
+// "tile":    fills a 5:7 tile (cropping edges if needed) so every tile in a
+//            grid is the same size.
 export default function PrintImage({
   image,
   alt,
@@ -34,7 +34,7 @@ export default function PrintImage({
           fill
           sizes={sizes}
           priority={priority}
-          className="object-contain object-bottom"
+          className={mode === "tile" ? "object-cover" : "object-contain"}
         />
       </div>
     );
