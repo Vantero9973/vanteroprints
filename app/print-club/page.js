@@ -128,11 +128,17 @@ export default async function PrintClubPage() {
   const accountUrl = getStoreAccountUrl();
   // First photo on the Print Club product in Shopify; none means text only.
   const photo = club?.images?.edges?.[0]?.node || null;
+  // Landscape photos get the wider column so they aren't dwarfed by the text.
+  const wide = Boolean(
+    photo?.width && photo?.height && photo.width > photo.height * 1.05,
+  );
 
   const intro = (
     <div className="flex flex-col gap-5">
       <p className="text-text-muted">The vanteroprints print club</p>
-      <h1 className="font-display text-[2.6rem] lg:text-6xl leading-[1.1]">
+      <h1
+        className={`font-display text-[2.6rem] leading-[1.1] ${wide ? "lg:text-5xl" : "lg:text-6xl"}`}
+      >
         A new woodblock print in your mailbox every month
       </h1>
       <p className="text-lg text-text-secondary leading-relaxed max-w-xl">
@@ -165,16 +171,30 @@ export default async function PrintClubPage() {
       {/* Join */}
       <section className="max-w-site mx-auto px-6 lg:px-16 py-14 lg:py-20">
         {photo ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-12 lg:gap-20 items-start">
-            <div className="xl:col-span-2 md:sticky md:top-[calc(var(--nav-h)+2rem)]">
+          <div
+            className={`grid grid-cols-1 gap-12 items-start ${
+              wide
+                ? "lg:grid-cols-[1.25fr_1fr] lg:gap-16"
+                : "md:grid-cols-2 xl:grid-cols-5 lg:gap-20"
+            }`}
+          >
+            <div
+              className={`md:sticky md:top-[calc(var(--nav-h)+2rem)] ${wide ? "" : "xl:col-span-2"}`}
+            >
               <PrintImage
                 image={photo}
                 alt="This month's print club print"
-                sizes="(min-width: 768px) 40vw, 100vw"
+                sizes={
+                  wide
+                    ? "(min-width: 1024px) 55vw, 100vw"
+                    : "(min-width: 768px) 40vw, 100vw"
+                }
                 priority
               />
             </div>
-            <div className="flex flex-col gap-10 xl:col-span-3">
+            <div
+              className={`flex flex-col gap-10 ${wide ? "" : "xl:col-span-3"}`}
+            >
               {intro}
               {join}
             </div>
