@@ -1,37 +1,204 @@
-import { getAllProducts } from "@/lib/shopify";
+import fs from "node:fs";
+import path from "node:path";
+import Link from "next/link";
+import Image from "next/image";
+import {
+  getAllProducts,
+  getSubscriptionProduct,
+  isNewProduct,
+  PRINT_CLUB_HANDLE,
+} from "@/lib/shopify";
 import ProductCard from "@/components/ProductCard";
+import PrintImage from "@/components/PrintImage";
+import NewsletterForm from "@/components/NewsletterForm";
 
-export default async function ShopPage() {
-  let products = [];
-  try {
-    products = await getAllProducts();
-  } catch {
-    // Shopify not yet connected
-  }
+const socials = [
+  { label: "Instagram", href: "https://instagram.com/vanteroprints" },
+  { label: "TikTok", href: "https://tiktok.com/@vanteroprints" },
+  { label: "YouTube", href: "https://youtube.com/@vanteroprints" },
+];
+
+const promises = [
+  {
+    title: "Hand-printed",
+    body: "Every print is carved and pulled by hand, then signed and numbered.",
+  },
+  {
+    title: "Ships worldwide",
+    body: "Packed flat with care and sent anywhere in the world.",
+  },
+  {
+    title: "Secure checkout",
+    body: "Payments are handled securely by Shopify.",
+  },
+];
+
+// Drop a photo of yourself carving at public/about.jpg and it appears here.
+const ABOUT_PHOTO = "/about.jpg";
+const hasAboutPhoto = fs.existsSync(
+  path.join(process.cwd(), "public", "about.jpg"),
+);
+
+export default async function HomePage() {
+  const [products, club] = await Promise.all([
+    getAllProducts().catch(() => []),
+    getSubscriptionProduct(PRINT_CLUB_HANDLE).catch(() => null),
+  ]);
+
+  const clubPhoto = club?.images?.edges?.[0]?.node || null;
+  // The club photo's alt text in Shopify doubles as this month's print title.
+  const clubPrintTitle = clubPhoto?.altText?.trim() || null;
+  const newsletterReady = Boolean(process.env.RESEND_API_KEY);
 
   return (
     <div className="pt-[var(--nav-h)]">
-      <div className="max-w-site mx-auto px-6 lg:px-16 py-14 lg:py-20">
-        {/* <header className="flex flex-col gap-4 mb-14 max-w-lg">
-          <h1 className="font-display text-5xl lg:text-6xl">
-            Prints
-          </h1>
-          <p className="text-base text-text-secondary leading-relaxed">
-            Each original is hand-carved and hand-pulled on Nishinouchi washi.
-            No two prints are identical.
-          </p>
-        </header> */}
+      {/* Intro */}
+      <section className="max-w-site mx-auto px-6 lg:px-16 pt-14 lg:pt-20 pb-12">
+        <h1 className="font-display text-4xl lg:text-6xl leading-[1.1] max-w-3xl">
+          Japanese woodblock prints, carved and printed by hand in Chicago
+        </h1>
+        <div className="flex flex-wrap gap-3 mt-8">
+          <a href="#prints" className="btn-ink">
+            Shop prints
+          </a>
+          <Link href="/print-club" className="btn-outline">
+            Join the print club
+          </Link>
+        </div>
+      </section>
 
+      {/* Print club */}
+      {club && (
+        <section className="max-w-site mx-auto px-6 lg:px-16 pb-16">
+          <div
+            className={`bg-sheet grid grid-cols-1 items-center ${clubPhoto ? "md:grid-cols-2" : ""}`}
+          >
+            {clubPhoto && (
+              <Link href="/print-club" className="block">
+                <PrintImage
+                  image={clubPhoto}
+                  alt={clubPrintTitle || "This month's print club print"}
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  maxHeight="70vh"
+                />
+              </Link>
+            )}
+            <div className="p-8 lg:p-14 flex flex-col gap-4">
+              <p className="text-text-muted">
+                This month&apos;s print club print
+              </p>
+              <h2 className="font-display text-3xl lg:text-4xl leading-tight">
+                {clubPrintTitle || "A new print every month"}
+              </h2>
+              <p className="text-text-secondary leading-relaxed max-w-md">
+                A new hand-printed woodblock print in your mailbox every month.
+                $20, shipped anywhere in the world. Club prints are members only
+                and never sold in the shop.
+              </p>
+              <p className="text-text-primary font-medium">
+                Join by the end of the month to get this one.
+              </p>
+              <div>
+                <Link href="/print-club" className="btn-ink">
+                  Join the print club
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Prints */}
+      <section
+        id="prints"
+        className="max-w-site mx-auto px-6 lg:px-16 py-14 lg:py-16 border-t border-rule scroll-mt-[var(--nav-h)]"
+      >
+        <h2 className="font-display text-3xl lg:text-4xl mb-10">Prints</h2>
         {products.length === 0 ? (
-          <p className="text-text-muted text-sm py-16">Prints coming soon.</p>
+          <p className="text-text-muted py-8">Prints coming soon.</p>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-10 gap-y-14">
             {products.map((product) => (
-              <ProductCard key={product.id} product={product} />
+              <ProductCard
+                key={product.id}
+                product={product}
+                isNew={isNewProduct(product)}
+              />
             ))}
           </div>
         )}
-      </div>
+      </section>
+
+      {/* Promises */}
+      <section className="max-w-site mx-auto px-6 lg:px-16 py-12 border-t border-rule">
+        <ul className="grid grid-cols-1 md:grid-cols-3 gap-8 list-none">
+          {promises.map((item) => (
+            <li key={item.title} className="flex flex-col gap-2">
+              <h3 className="font-display text-xl">{item.title}</h3>
+              <p className="text-text-secondary leading-relaxed">{item.body}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* About */}
+      <section className="max-w-site mx-auto px-6 lg:px-16 py-16 border-t border-rule">
+        <div
+          className={`grid grid-cols-1 gap-10 lg:gap-16 items-center ${
+            hasAboutPhoto ? "md:grid-cols-2" : ""
+          }`}
+        >
+          {hasAboutPhoto && (
+            <Image
+              src={ABOUT_PHOTO}
+              alt="Carving a woodblock"
+              width={1200}
+              height={900}
+              sizes="(min-width: 768px) 50vw, 100vw"
+              className="w-full h-auto"
+            />
+          )}
+          <div className="flex flex-col gap-4 max-w-xl">
+            <h2 className="font-display text-3xl lg:text-4xl">About</h2>
+            <p className="text-text-secondary leading-relaxed">
+              I make mokuhanga, traditional Japanese woodblock prints: each
+              color is carved into its own block, brushed with watercolor and
+              rice paste, and printed by hand with a baren. I share every step
+              of the process online.
+            </p>
+            <ul className="flex gap-6 list-none">
+              {socials.map((s) => (
+                <li key={s.label}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link text-text-primary"
+                  >
+                    {s.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* Newsletter */}
+      {newsletterReady && (
+        <section className="max-w-site mx-auto px-6 lg:px-16 py-16 border-t border-rule">
+          <div className="flex flex-col gap-4 max-w-xl">
+            <h2 className="font-display text-3xl lg:text-4xl">
+              Get first access to new prints
+            </h2>
+            <p className="text-text-secondary leading-relaxed">
+              An email when a new print is ready, before it&apos;s posted
+              anywhere else. No spam.
+            </p>
+            <NewsletterForm />
+          </div>
+        </section>
+      )}
     </div>
   );
 }

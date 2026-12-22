@@ -1,21 +1,66 @@
-// Uses Resend — install with: npm install resend
-// Get API key at resend.com, add to .env.local as RESEND_API_KEY
+// Adds newsletter signups to a Resend audience (contact list) you can email
+// from Resend's Broadcasts.
+//
+// Needs RESEND_API_KEY and RESEND_AUDIENCE_ID (Resend → Audiences → copy ID).
+// Without RESEND_AUDIENCE_ID, each signup is emailed to the shop inbox instead
+// so no one is lost while the list is being set up.
+
+const INBOX = "vanteroprints@gmail.com";
+const FROM =
+  process.env.CONTACT_FROM_EMAIL || "vanteroprints <onboarding@resend.dev>";
 
 export async function POST(req) {
-  const { email } = await req.json();
-  if (!email)
-    return Response.json({ error: "Email required" }, { status: 400 });
+  const key = process.env.RESEND_API_KEY;
+  if (!key) return Response.json({ error: "Not set up" }, { status: 503 });
 
+  let body;
   try {
-    // Uncomment when Resend is set up:
-    // const { Resend } = await import('resend')
-    // const resend = new Resend(process.env.RESEND_API_KEY)
-    // await resend.contacts.create({ email, audienceId: 'your-audience-id' })
-
-    console.log("Newsletter signup:", email);
-    return Response.json({ success: true });
-  } catch (err) {
-    console.error("Newsletter error:", err);
-    return Response.json({ error: "Failed" }, { status: 500 });
+    body = await req.json();
+  } catch {
+    return Response.json({ error: "Bad request" }, { status: 400 });
   }
+
+  // Bots fill in the hidden "website" field; people never see it.
+  if (typeof body.website === "string" && body.website.trim()) {
+    return Response.json({ success: true });
+  }
+
+  const email =
+    typeof body.email === "string" ? body.email.trim().slice(0, 200) : "";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return Response.json(
+      { error: "Please enter a valid email." },
+      { status: 400 },
+    );
+  }
+
+  const audience = process.env.RESEND_AUDIENCE_ID;
+  const res = audience
+    ? await fetch(`https://api.resend.com/audiences/${audience}/contacts`, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${key}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email, unsubscribed: false }),
+      })
+    : await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${key}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          from: FROM,
+          to: [INBOX],
+          subject: "New newsletter signup",
+          text: `${email} signed up for the newsletter on vanteroprints.com.`,
+        }),
+      });
+
+  if (!res.ok) {
+    console.error("Newsletter signup failed:", res.status, await res.text());
+    return Response.json({ error: "Failed" }, { status: 502 });
+  }
+  return Response.json({ success: true });
 }
