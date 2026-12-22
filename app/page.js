@@ -53,14 +53,14 @@ export default async function HomePage() {
               <Link href="/print-club" className="block">
                 <PrintImage
                   image={clubPhoto}
-                  alt={clubPrintTitle || "Next print club print"}
+                  alt={clubPrintTitle || "Print club print"}
                   sizes="(min-width: 1024px) 55vw, 100vw"
                   maxHeight="70vh"
                   priority
                 />
               </Link>
               <figcaption className="text-sm text-text-secondary">
-                Next print club print
+                From the print club
                 {clubPrintTitle ? (
                   <>
                     :{" "}
