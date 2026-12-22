@@ -6,8 +6,9 @@ import { useState } from "react";
 import socials from "@/public/icon/socials";
 
 const links = [
-  { href: "/", label: "Prints" },
+  { href: "/shop", label: "Prints" },
   { href: "/print-club", label: "Print club" },
+  { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -16,9 +17,7 @@ export default function Nav() {
   const [open, setOpen] = useState(false);
 
   const isActive = (href) =>
-    href === "/"
-      ? pathname === "/" || pathname.startsWith("/shop")
-      : pathname === href;
+    href === "/shop" ? pathname.startsWith("/shop") : pathname === href;
 
   return (
     <nav className="fixed bg-paper bg-grain top-0 left-0 right-0 z-50 pt-[env(safe-area-inset-top)]">
