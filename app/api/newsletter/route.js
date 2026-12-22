@@ -1,9 +1,6 @@
-// Adds newsletter signups to a Resend audience (contact list) you can email
-// from Resend's Broadcasts.
-//
-// Needs RESEND_API_KEY and RESEND_AUDIENCE_ID (Resend → Audiences → copy ID).
-// Without RESEND_AUDIENCE_ID, each signup is emailed to the shop inbox instead
-// so no one is lost while the list is being set up.
+// Adds newsletter signups to Resend contacts (Audience → Contacts), which you
+// can email from Resend's Broadcasts. Needs RESEND_API_KEY with full access.
+// If the contact can't be added, the signup is emailed to the shop inbox.
 
 const INBOX = "vanteroprints@gmail.com";
 const FROM =
@@ -34,32 +31,42 @@ export async function POST(req) {
     );
   }
 
-  const audience = process.env.RESEND_AUDIENCE_ID;
-  const res = audience
-    ? await fetch(`https://api.resend.com/audiences/${audience}/contacts`, {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${key}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ email, unsubscribed: false }),
-      })
-    : await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${key}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          from: FROM,
-          to: [INBOX],
-          subject: "New newsletter signup",
-          text: `${email} signed up for the newsletter on vanteroprints.com.`,
-        }),
-      });
+  const headers = {
+    Authorization: `Bearer ${key}`,
+    "Content-Type": "application/json",
+  };
 
-  if (!res.ok) {
-    console.error("Newsletter signup failed:", res.status, await res.text());
+  // Add to Resend's contacts (Audience → Contacts), which Broadcasts send to.
+  const res = await fetch("https://api.resend.com/contacts", {
+    method: "POST",
+    headers,
+    body: JSON.stringify({ email, unsubscribed: false }),
+  });
+  if (res.ok) return Response.json({ success: true });
+
+  const detail = await res.text();
+  if (/already exists/i.test(detail)) return Response.json({ success: true });
+  console.error("Adding newsletter contact failed:", res.status, detail);
+
+  // Couldn't add the contact (for example, a send-only API key): email the
+  // signup to the shop inbox so nobody is lost.
+  const fallback = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers,
+    body: JSON.stringify({
+      from: FROM,
+      to: [INBOX],
+      subject: "New newsletter signup",
+      text: `${email} signed up for the newsletter on vanteroprints.com, but couldn't be added to Resend contacts automatically. Add them under Audience → Contacts.`,
+    }),
+  });
+
+  if (!fallback.ok) {
+    console.error(
+      "Newsletter signup email failed:",
+      fallback.status,
+      await fallback.text(),
+    );
     return Response.json({ error: "Failed" }, { status: 502 });
   }
   return Response.json({ success: true });
