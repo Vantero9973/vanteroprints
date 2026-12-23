@@ -5,7 +5,7 @@ import NewsletterForm from "@/components/NewsletterForm";
 const links = [
   { href: "/shop", label: "Prints" },
   { href: "/print-club", label: "Print club" },
-  { href: "/about", label: "About" },
+  // { href: "/about", label: "About" }, // hidden for now
   { href: "/contact", label: "Contact" },
 ];
 

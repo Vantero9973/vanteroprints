@@ -1,6 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import Image from "next/image";
+import { notFound } from "next/navigation";
+
+// Hidden for now: delete this line (and the notFound() call below) and
+// re-add the About links in Navigation.js and Footer.js to bring it back.
+const HIDDEN = true;
 
 export const metadata = {
   title: "About",
@@ -33,6 +38,7 @@ const socials = [
 const hasPhoto = fs.existsSync(path.join(process.cwd(), "public", "about.jpg"));
 
 export default function AboutPage() {
+  if (HIDDEN) notFound();
   return (
     <div className="pt-[var(--nav-h)]">
       <section className="max-w-site mx-auto px-6 lg:px-16 py-16 lg:py-24">
