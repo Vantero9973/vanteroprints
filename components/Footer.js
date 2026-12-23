@@ -3,7 +3,7 @@ import socials from "@/public/icon/socials";
 import NewsletterForm from "@/components/NewsletterForm";
 
 const links = [
-  { href: "/shop", label: "Prints" },
+  { href: "/shop", label: "Shop" },
   { href: "/print-club", label: "Print club" },
   // { href: "/about", label: "About" }, // hidden for now
   { href: "/contact", label: "Contact" },
