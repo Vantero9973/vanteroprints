@@ -6,7 +6,7 @@ import { useState } from "react";
 import socials from "@/public/icon/socials";
 
 const links = [
-  { href: "/shop", label: "Prints" },
+  { href: "/shop", label: "Shop" },
   { href: "/print-club", label: "Print club" },
   // { href: "/about", label: "About" }, // hidden for now
   { href: "/contact", label: "Contact" },
