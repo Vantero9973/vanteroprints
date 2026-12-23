@@ -9,8 +9,7 @@ const HIDDEN = true;
 
 export const metadata = {
   title: "About",
-  description:
-    "Japanese woodblock prints, carved and printed by hand in Chicago.",
+  description: "Japanese woodblock prints, carved and printed by hand.",
 };
 
 const socials = [
@@ -63,10 +62,10 @@ export default function AboutPage() {
               About
             </h1>
             <p className="text-lg text-text-secondary leading-relaxed">
-              I make mokuhanga, traditional Japanese woodblock prints, in
-              Chicago. Each color is carved into its own block,
-              brushed with watercolor and rice paste, and printed by hand with a
-              baren. I share every step of the process online.
+              I make mokuhanga, traditional Japanese woodblock prints. Each
+              color is carved into its own block, brushed with watercolor and
+              rice paste, and printed by hand with a baren. I share every step
+              of the process online.
             </p>
             <ul className="flex gap-6 list-none">
               {socials.map((s) => (

@@ -34,7 +34,7 @@ export default function Footer() {
             <span className="font-display text-xl">vanteroprints</span>
           </div>
           <p className="text-sm text-text-muted max-w-xs leading-relaxed">
-            Japanese woodblock prints, carved and printed by hand in Chicago.
+            Japanese woodblock prints, carved and printed by hand.
           </p>
         </div>
 

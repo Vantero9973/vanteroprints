@@ -20,8 +20,8 @@ export default async function ShopPage() {
         <header className="flex flex-col gap-4 mb-14 max-w-lg">
           <h1 className="font-display text-5xl lg:text-6xl">Shop</h1>
           <p className="text-base text-text-secondary leading-relaxed">
-            Every print here was carved and printed by hand in Chicago, one
-            sheet at a time.
+            Every print here was carved and printed by hand, one sheet at a
+            time.
           </p>
         </header>
 

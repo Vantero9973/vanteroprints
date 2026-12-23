@@ -35,8 +35,8 @@ export default async function HomePage() {
               Japanese woodblock prints, carved and printed by hand
             </h1>
             <p className="text-lg text-text-secondary leading-relaxed">
-              Original mokuhanga prints made in Chicago, plus a members-only
-              print club with a new print every month.
+              Original mokuhanga prints, plus a members-only print club with a
+              new print every month.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link href="/shop" className="btn-ink">
