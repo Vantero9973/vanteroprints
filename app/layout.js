@@ -27,7 +27,7 @@ export const metadata = {
     template: "%s | vanteroprints",
   },
   description:
-    "Original hand-carved woodblock prints and mokuhanga art by vanteroprints.",
+    "Japanese woodblock prints, carved and printed by hand, plus a monthly print club.",
 };
 
 export default function RootLayout({ children }) {

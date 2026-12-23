@@ -2,7 +2,7 @@ import ContactForm from "@/components/ContactForm";
 
 export const metadata = {
   title: "Contact",
-  description: "Get in touch with Vantero Prints.",
+  description: "Get in touch with vanteroprints.",
 };
 
 const socials = [

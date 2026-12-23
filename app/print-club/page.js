@@ -183,7 +183,7 @@ export default async function PrintClubPage() {
             >
               <PrintImage
                 image={photo}
-                alt="This month's print club print"
+                alt="Print club print"
                 sizes={
                   wide
                     ? "(min-width: 1024px) 55vw, 100vw"
