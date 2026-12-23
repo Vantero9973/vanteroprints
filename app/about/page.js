@@ -14,20 +14,20 @@ const socials = [
   { label: "YouTube", href: "https://youtube.com/@vanteroprints" },
 ];
 
-const promises = [
-  {
-    title: "Hand-printed",
-    body: "Every print is carved and pulled by hand, then signed and numbered.",
-  },
-  {
-    title: "Ships worldwide",
-    body: "Packed flat with care and sent anywhere in the world.",
-  },
-  {
-    title: "Secure checkout",
-    body: "Payments are handled securely by Shopify.",
-  },
-];
+// const promises = [
+//   {
+//     title: "Hand-printed",
+//     body: "Every print is carved and pulled by hand, then signed and numbered.",
+//   },
+//   {
+//     title: "Ships worldwide",
+//     body: "Packed flat with care and sent anywhere in the world.",
+//   },
+//   {
+//     title: "Secure checkout",
+//     body: "Payments are handled securely by Shopify.",
+//   },
+// ];
 
 // Drop a photo of yourself carving at public/about.jpg and it appears here.
 const hasPhoto = fs.existsSync(path.join(process.cwd(), "public", "about.jpg"));
@@ -80,7 +80,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="max-w-site mx-auto px-6 lg:px-16 py-12 border-t border-rule">
+      {/* <section className="max-w-site mx-auto px-6 lg:px-16 py-12 border-t border-rule">
         <ul className="grid grid-cols-1 md:grid-cols-3 gap-8 list-none">
           {promises.map((item) => (
             <li key={item.title} className="flex flex-col gap-2">
@@ -89,7 +89,7 @@ export default function AboutPage() {
             </li>
           ))}
         </ul>
-      </section>
+      </section> */}
     </div>
   );
 }
